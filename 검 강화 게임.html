@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>검 강화 게임</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--panel:rgba(18,21,29,.82);--tx:#eef1f6;--mut:#8b93a3;--ok:#4ade80;--keep:#facc15;--bad:#f87171;--acc:#7cc4ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:radial-gradient(ellipse at 50% 35%,#1d2331 0%,var(--bg) 70%);color:var(--tx);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#top{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;pointer-events:none}
+#lv{font-size:44px;font-weight:900;letter-spacing:1px;text-shadow:0 0 18px var(--g,#fff)}
+#nm{font-size:15px;color:var(--g,#ccc);font-weight:700}
+#stat{font-size:12px;color:var(--mut);margin-top:4px}
+#bot{position:absolute;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.65) 30%);display:flex;flex-direction:column;gap:8px;max-width:520px;margin:0 auto}
+.rt{background:var(--panel);border-radius:12px;padding:10px 12px;backdrop-filter:blur(6px)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;transition:width .3s}
+.lg{display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+#log{font-size:12px;color:var(--mut);min-height:34px;line-height:1.45}
+#btn{border:0;border-radius:14px;padding:15px;font-size:18px;font-weight:900;color:#10131a;background:linear-gradient(180deg,#ffe08a,#f0a93a);cursor:pointer;font-family:inherit}
+#btn:disabled{opacity:.5;cursor:default}
+#btn:active:not(:disabled){transform:scale(.98)}
+#msg{position:absolute;left:0;right:0;top:40%;text-align:center;font-size:34px;font-weight:900;pointer-events:none;opacity:0}
+#msg.s{animation:pop 1.3s ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1.1)}70%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+#fl{position:absolute;inset:0;pointer-events:none;opacity:0;background:var(--f,#fff)}
+#fl.s{animation:fl .7s ease-out}
+@keyframes fl{0%{opacity:.75}100%{opacity:0}}
+#rs{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));background:var(--panel);color:var(--mut);border:1px solid #2b3140;border-radius:8px;padding:6px 10px;font-size:12px;font-family:inherit}
+#tl{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#tl button,#ic,.it button{background:var(--panel);color:var(--tx);border:1px solid #2b3140;border-radius:8px;padding:6px 10px;font-size:12px;font-family:inherit;cursor:pointer}
+#tl button:disabled,.it button:disabled{opacity:.45;cursor:default}
+#inv{display:none;position:absolute;left:12px;top:calc(88px + env(safe-area-inset-top,0px));width:min(300px,calc(100% - 24px));max-height:46%;overflow:auto;background:rgba(14,17,24,.94);border:1px solid #2b3140;border-radius:12px;padding:10px;z-index:5}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:14px}
+.it{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid #222836;font-size:13px}
+.em{color:var(--mut);font-size:12px;padding:6px 0}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="top"><div id="lv">+0</div><div id="nm"></div><div id="stat"></div></div>
+<div id="tl"><button id="stb">보관</button><button id="inb">인벤토리 0/10</button></div>
+<div id="inv"><div class="hd"><b>인벤토리</b><button id="ic">닫기</button></div><div id="invl"></div></div>
+<button id="rs">초기화</button>
+<div id="msg"></div><div id="fl"></div>
+<div id="bot">
+ <div class="rt">
+  <div class="lg"><span id="tx">0강 → 1강</span><span style="color:var(--mut)">드래그로 검 회전</span></div>
+  <div class="bar"><i id="b1" style="background:var(--ok)"></i><i id="b2" style="background:var(--keep)"></i><i id="b3" style="background:var(--bad)"></i></div>
+  <div class="lg"><span style="color:var(--ok)" id="p1"></span><span style="color:var(--keep)" id="p2"></span><span style="color:var(--bad)" id="p3"></span></div>
+ </div>
+ <div id="log" class="rt"></div>
+ <button id="btn">강화하기</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// 강화표: [성공, 유지, 파괴]
+const R=[[100,0,0],[90,10,0],[80,20,0],[70,28,2],[60,35,5],[50,40,10],[45,45,10],[40,50,10],[35,55,10],[30,60,10],[25,65,10],[22,68,10],[20,70,10],[18,72,10],[15,75,10],[12,78,10],[10,80,10],[8,82,10],[6,84,10],[4,85,11]];
+const TIERS=[
+ {n:0,k:'iron',name:'녹슨 검',c1:0x8d9197,c2:0xa7abb1,m:.7,r:.6,metal:0x4a3a2c,trim:0x6a5a48,glow:null,inlay:null,wm:1,rust:1,grip:0x2b1a12},
+ {n:1,k:'iron',name:'견습생의 철검',c1:0x7b7f86,c2:0xaab0b8,m:.85,r:.4,metal:0x5a4a3a,trim:0x7a6a58,glow:null,inlay:null,wm:1,grip:0x2b1a12},
+ {n:2,k:'guard',name:'근위 기사검',c1:0x040405,c2:0x0c0d0f,m:.3,r:.5,metal:0x2a2c32,trim:0x6a6e78,glow:null,inlay:null,edge:0x50545c,wm:1.05,grip:0x2b1a12},
+ {n:4,k:'viking',name:'북방 전사의 장검',c1:0x7e858f,c2:0xcdd3db,m:1,r:.25,metal:0x6b4a2a,trim:0xc9a24b,glow:null,inlay:0x4a4f58,wm:1.35,lm:.9,grip:0x3a2414},
+ {n:6,k:'saber',name:'월광 사브르',c1:0x5d6f95,c2:0xe6edfb,m:1,r:.14,metal:0xc9a24b,trim:0xe6c46a,glow:null,inlay:null,wm:.95,bend:.2,grip:0x4a1020},
+ {n:8,k:'katana',name:'은하 카타나',c1:0xaeb7c4,c2:0xffffff,m:1,r:.1,metal:0x1b1b1f,trim:0xc9a24b,glow:null,inlay:null,wm:.7,lm:1.15,bend:.12,grip:0x111111},
+ {n:10,k:'rapier',name:'서리 레이피어',c1:0x2a8bff,c2:0xd8f6ff,m:.4,r:.08,metal:0xb8c4d6,trim:0xe6f2ff,glow:0x57c7ff,inlay:0xdff6ff,wm:.45,lm:1.3,emis:.5,grip:0x1a2438},
+ {n:12,k:'leaf',name:'숲의 잎새검',c1:0x1c6b3a,c2:0xe6ffe9,m:.6,r:.15,metal:0x2f7a46,trim:0xe0c36a,glow:0x6aff9a,inlay:0xd8ffe4,wm:.85,bulge:.45,lm:1.1,emis:.25,grip:0x2a3a1e},
+ {n:14,k:'clay',name:'뇌명 대검',c1:0x3b1a7a,c2:0xf0e8ff,m:1,r:.12,metal:0xc9a24b,trim:0xe8cf7a,glow:0xa070ff,inlay:0xc9a8ff,wm:1.5,lm:1.15,grip:0x1e1030},
+ {n:16,k:'flame',name:'염옥 불꽃검',c1:0x3a0606,c2:0xff8a2a,m:.8,r:.25,metal:0x15151a,trim:0xb02a35,glow:0xff4a1a,inlay:null,wm:1.2,wave:.05,grip:0x101014},
+ {n:18,k:'abyss',name:'심연의 흑검',c1:0x04141a,c2:0x1fa8a0,m:.8,r:.2,metal:0x0b1214,trim:0x1fa8a0,glow:0x2fffe0,inlay:null,wm:1.1,lm:1.1,bend:-.1,grip:0x0a1214},
+ {n:19,k:'sky',name:'천공의 성검',c1:0xe8c85a,c2:0xffffff,m:1,r:.06,metal:0xffd54a,trim:0xfff1b0,glow:0xffd54a,inlay:0xffffff,wm:1.3,lm:1.1,grip:0xf2f0ea}];
+const t=(n,k,name,c1,c2,metal,trim,glow,o)=>{o=o||{};const x={n,k,name,c1,c2,m:.9,r:.2,metal,trim,glow,inlay:(glow&&!o.bend&&!o.wave)?trim:null,wm:1,grip:0x2a1a12};return Object.assign(x,o)};
+const LB=[TIERS[0],
+ t(1,'double','사냥꾼의 손도검',0x6b7a5a,0xc4cdb4,0x5a4a2a,0xc9a24b,null,{lm:.75,wm:1.3,grip:0x3a2414}),
+ t(3,'rondel','해적의 컷틀러스',0x7a8a9a,0xdde6ee,0x6b4a2a,0xd9b45a,null,{bend:.28,wm:1.1,lm:.9}),
+ t(5,'cross','성전사의 십자검',0xb8c0c8,0xffffff,0x8a1a2a,0xd8c0a0,null,{wm:1.1,lm:1.05,grip:0x4a1020}),
+ t(7,'clay','전쟁군주의 대검',0x4a4f58,0xb8bec8,0x2a2a30,0xc9a24b,null,{wm:1.6,lm:1.1,nd:1}),
+ t(9,'crescent','초승 전투검',0xe8c0d0,0xffffff,0x3a1a2a,0xff9ac0,0xff8ab8,{wm:1.2,lm:1.15,grip:0x6a1a3a,emis:.2}),
+ t(11,'flame','화룡의 비늘검',0x7a1a08,0xffb040,0x2a0a06,0xffa030,0xff6a1a,{wave:.04,wm:1.3,lm:1.1,grip:0x2a0a06}),
+ t(13,'viking','청뿔 대검',0x1a5a4a,0xc8f0d8,0xc9a24b,0xfff1b0,0x6affd0,{bulge:.35,wm:1.2,lm:1.15,grip:0x14302a,emis:.25}),
+ t(15,'abyss','그림자 송곳니',0x1a1030,0x8060d0,0x0e0a18,0x8060d0,0xa070ff,{bend:-.14,wm:.9,lm:1.2,grip:0x0a0814}),
+ t(17,'double','쌍월 대도',0x2a3a6a,0xcfe0ff,0xc0c8e0,0xe8f0ff,0x7aa8ff,{bend:.3,wm:1.4,lm:1.15,grip:0x101830,emis:.3}),
+ t(19,'ring','여명의 환검',0xff9a3a,0xfff4d0,0xffb43a,0xfff0a0,0xff9a3a,{wm:1.4,lm:1.1,grip:0xf0e0c0})];
+const LC=[TIERS[0],
+ t(1,'katana','떠돌이의 약도',0x9aa0a8,0xd8dce2,0x2a2a2a,0x888888,null,{bend:.1,wm:.75,lm:.95,grip:0x222222}),
+ t(3,'ring','도살자의 마체테',0x6a6a5a,0xc8c8b8,0x3a3a2a,0x9a9a6a,null,{lm:.85,wm:1.6,bend:.12,grip:0x2a2418}),
+ t(5,'clay','기사단의 대검',0xa8b0b8,0xffffff,0x3a4a6a,0xc9c9d0,null,{wm:1.5,lm:1.05,grip:0x1a2438,nd:1,nf:1}),
+ t(7,'leaf','고목의 곡검',0x5a3a1a,0xc8a070,0x4a2f12,0xb08a40,0xd09a40,{bulge:.4,wm:.9,lm:1.05,grip:0x3a2414}),
+ t(9,'rondel','독사 환도',0x0a2a0a,0x60d060,0x0a140a,0x40b040,0x50ff50,{bend:-.1,lm:1.15,grip:0x0a140a}),
+ t(11,'crescent','혈월 시미터',0x6a0a14,0xff7a8a,0x1a0a0c,0xc03040,0xff3a50,{bend:.3,wm:1.3,grip:0x2a0a10}),
+ t(13,'rapier','뇌우의 스틸레토',0xd8e0ff,0xffffff,0xd0d8f0,0xffffff,0xa0b8ff,{wm:.5,lm:1.3,grip:0x1a1a38,emis:.4}),
+ t(15,'double','용암 쌍날검',0x2a1000,0xff5a10,0x120808,0xff7a20,0xff5a10,{wave:.06,wm:1.5,lm:1.1,grip:0x120808}),
+ t(17,'katana','귀신 카타나',0x2a0a3a,0xd0a0ff,0x120818,0xb070ff,0xc080ff,{bend:.14,wm:.8,lm:1.2,grip:0x120818,emis:.3}),
+ t(19,'viking','종말의 뿔검',0x300000,0xff2020,0x0a0000,0xff3030,0xff3030,{bend:-.12,wm:1.3,lm:1.2,grip:0x0a0000,emis:.35})];
+const LINES=[TIERS,LB,LC];let line=0;
+const tierOf=(l,ln)=>{const A=LINES[ln==null?line:ln]||TIERS;let x=A[0];for(const y of A)if(l>=y.n)x=y;return x};
+
+const cv=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+renderer.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.set(0,0,8.2);
+
+// 환경맵(금속 반사용 스튜디오 조명)
+(function(){const pm=new THREE.PMREMGenerator(renderer);const es=new THREE.Scene();
+ es.add(new THREE.Mesh(new THREE.BoxGeometry(24,24,24),new THREE.MeshBasicMaterial({color:0x12141a,side:THREE.BackSide})));
+ [[0,9,0,6],[9,2,5,4],[-9,3,-3,5],[0,-1,10,2.5],[-7,0,7,3],[7,5,-8,4]].forEach(p=>{
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(7,7),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));
+  m.material.color.setRGB(p[3],p[3],p[3]);m.position.set(p[0],p[1],p[2]);m.lookAt(0,0,0);es.add(m)});
+ scene.environment=pm.fromScene(es,.02).texture;})();
+
+const key=new THREE.DirectionalLight(0xffffff,1.2);key.position.set(3,5,5);scene.add(key);
+const gl=new THREE.PointLight(0xffffff,0,8);gl.position.set(0,0,1.5);scene.add(gl);
+const pivot=new THREE.Group();scene.add(pivot);
+const ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.05,64),new THREE.MeshBasicMaterial({color:0x888888,transparent:true,opacity:.5,side:THREE.DoubleSide}));
+ring.rotation.x=-Math.PI/2;ring.position.y=-2.5;scene.add(ring);
+
+let sword=null,parts=null,pts=null,level=0,tier=tierOf(0);
+
+let _rt=null;
+function rustTex(){if(_rt)return _rt;const c=document.createElement('canvas');c.width=256;c.height=1024;const x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,256,1024);let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const blob=(px,py,r,c0,c1)=>{const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,c0);g.addColorStop(1,c1);x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.3);x.fill()};
+ for(let i=0;i<10;i++)blob(rnd()*256,rnd()*1024,20+rnd()*40,'rgba(60,50,45,.45)','rgba(60,50,45,0)');
+ for(let i=0;i<34;i++){const a=.55+rnd()*.35;blob(rnd()*256,rnd()*1024,14+rnd()*46,'rgba(125,52,18,'+a+')','rgba(150,75,30,0)')}
+ for(let i=0;i<260;i++){x.fillStyle='rgba(95,40,15,'+(.3+rnd()*.5)+')';x.beginPath();x.arc(rnd()*256,rnd()*1024,1+rnd()*3,0,6.3);x.fill()}
+ _rt=new THREE.CanvasTexture(c);_rt.encoding=THREE.sRGBEncoding;_rt.anisotropy=4;return _rt}
+let BASE=.9;
+const MAT=(c,m=1,r=.25)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r,envMapIntensity:1.6});
+const BAS=c=>new THREE.MeshBasicMaterial({color:c});
+function wingShape(span,h,n){
+ const s=new THREE.Shape();s.moveTo(0,-.06);s.bezierCurveTo(span*.4,-.14,span*.8,-.05,span,h);
+ for(let i=1;i<=n;i++){const t=1-i/n,o=t+.5/n;s.lineTo(span*o,.1+h*.75*Math.pow(o,1.3));s.lineTo(span*t,.04+h*.5*Math.pow(t,1.3))}
+ s.lineTo(0,.04);s.closePath();return s}
+function wing(g,span,h,n,mat,x,y,z,rz,s,fy,lc){
+ const geo=new THREE.ExtrudeGeometry(wingShape(span,h,n),{depth:.05,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2});
+ geo.translate(0,0,-.025);const m=new THREE.Mesh(geo,mat);m.position.set(s*x,y,z);m.scale.set(s,fy,1);m.rotation.z=s*fy*rz;
+ if(lc)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,30),new THREE.LineBasicMaterial({color:lc,transparent:true,opacity:.85})));g.add(m)}
+function curve(pts){return new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],0)))}
+function tube(g,cv,r,m){g.add(new THREE.Mesh(new THREE.TubeGeometry(cv,24,r,8),m))}
+function ball(g,x,y,r,m){const b=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),m);b.position.set(x,y,0);g.add(b)}
+function spike(g,x,y,dx,dy,r,len,m){const c=new THREE.Mesh(new THREE.ConeGeometry(r,len,6),m),d=Math.hypot(dx,dy);
+ c.position.set(x+dx/d*len/2,y+dy/d*len/2,0);c.rotation.z=Math.atan2(-dx,dy);g.add(c)}
+function gem(g,x,y,z,c,sz,sx){const m=new THREE.Mesh(new THREE.OctahedronGeometry(sz),BAS(c));m.position.set(x,y,z);m.scale.set(sx||.8,1.3,.5);g.add(m)}
+
+function buildSword(l){
+ if(sword){pivot.remove(sword);sword.traverse(o=>{o.geometry&&o.geometry.dispose()})}
+ if(pts){pivot.remove(pts);pts=null}
+ tier=tierOf(l);const T=tier,i0=TIERS.indexOf(T),g=new THREE.Group(),S=[-1,1];
+ const L=(2.0+l*.055)*(T.lm||1),W=(.15+l*.004)*T.wm,Th=.03+l*.0008,N=26;
+ const wf=u=>u<.88?W*(1-.22*u):W*(1-.22*.88)*(1-u)/.12;
+ const tf=u=>u<.88?Th*(1-.4*u):Th*(1-.4*.88)*(1-u)/.12;
+ const pos=[],idx=[];
+ for(let i=0;i<=N;i++){const u=i/N,y=u*L,w=wf(u)*(1+(T.bulge||0)*Math.sin(Math.PI*u)),t=tf(u);const o=(T.bend||0)*u*u*L+(T.wave||0)*Math.sin(u*L*6)*Math.min(1,u*3);pos.push(-w+o,y,0, o,y,t, w+o,y,0, o,y,-t)}
+ for(let i=0;i<N;i++)for(let k=0;k<4;k++){const a=i*4+k,b=i*4+(k+1)%4,c=a+4,d=b+4;idx.push(a,c,b,b,c,d)}
+ let bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bg.setIndex(idx);
+ bg=bg.toNonIndexed();bg.computeVertexNormals();
+ const pa=bg.attributes.position,cl=[],c1=new THREE.Color(T.c1),c2=new THREE.Color(T.c2),cc=new THREE.Color();
+ for(let i=0;i<pa.count;i++){cc.lerpColors(c1,c2,Math.min(1,pa.getY(i)/L*1.15));cl.push(cc.r,cc.g,cc.b)}
+ bg.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));
+ if(T.rust){const uv=[];for(let i=0;i<pa.count;i++)uv.push(pa.getX(i)/(2*W)+.5,pa.getY(i)/L);bg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2))}
+ g.add(new THREE.Mesh(bg,new THREE.MeshStandardMaterial({vertexColors:true,map:T.rust?rustTex():null,metalness:T.m,roughness:T.r,envMapIntensity:1.5,side:THREE.DoubleSide,flatShading:true,emissive:T.glow||0,emissiveIntensity:T.emis||(T.glow?.12:0)})));
+ g.add(new THREE.LineSegments(new THREE.EdgesGeometry(bg,25),new THREE.LineBasicMaterial({color:T.glow||T.edge||0xffffff,transparent:true,opacity:T.edge?.6:(l<3?.25:.9)})));
+ if(T.inlay){const s=new THREE.Mesh(new THREE.BoxGeometry(.022,L*.68,Th*1.45),T.glow?BAS(T.inlay):MAT(T.inlay,1,.2));s.position.y=L*.42;g.add(s)}
+ // 가드
+ const K=T.k,M=MAT(T.metal,1,.3),TR=MAT(T.trim,1,.2),lc=T.glow||T.trim,gw=.5+l*.015;M.side=THREE.DoubleSide;TR.side=THREE.DoubleSide;
+ const bar=(w,th)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,.09,th||.16),M);b.position.y=-.04;g.add(b)};
+ const collar=()=>{const c=new THREE.Mesh(new THREE.BoxGeometry(2*W+.05,.11,2*Th+.05),TR);c.position.y=.05;g.add(c)};
+ const fin=(span,h,n,m)=>S.forEach(s=>wing(g,span,h,n,m,W*.6,.1,0,-Math.PI/2,s,1,lc));
+ const finUp=(span,h,n,m)=>S.forEach(s=>wing(g,span,h,n,m,W*.95,.1,0,-Math.PI/2,s,-1,lc));
+ const disc=(r,h,y,m)=>{const d=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,28),m);d.position.y=y;g.add(d);return d};
+ if(K=='iron'||K=='guard'){bar(gw)}
+ else if(K=='viking'){bar(.95,.2);S.forEach(s=>spike(g,s*.45,-.04,s*.5,1,.05,.22,TR))}
+ else if(K=='saber'){const d=disc(.24,.09,-.045,TR);d.scale.z=.75;
+  tube(g,curve([[-.22,-.045],[-.31,-.3],[-.22,-.62],[-.03,-.73]]),.02,TR);
+  S.forEach(s=>spike(g,s*.22,-.045,s,.5,.03,.14,TR))}
+ else if(K=='katana'){const d=disc(.14,.09,-.045,M);d.scale.z=.8;
+  const r2=new THREE.Mesh(new THREE.TorusGeometry(.14,.012,8,32),TR);r2.rotation.x=Math.PI/2;r2.position.y=.0;r2.scale.y=.8;g.add(r2)}
+ else if(K=='rapier'){bar(.1);const tip=BAS(T.glow||T.trim);
+  tube(g,curve([[.05,-.03],[.25,-.07],[.42,-.02],[.5,.12]]),.017,TR);spike(g,.5,.12,.1,1,.024,.16,tip);
+  tube(g,curve([[-.05,-.03],[-.25,-.07],[-.42,-.03],[-.5,-.14]]),.017,TR);
+  tube(g,curve([[-.5,-.14],[-.47,-.38],[-.3,-.62],[-.04,-.72]]),.015,TR);
+  tube(g,curve([[-.05,-.04],[-.2,-.25],[-.18,-.5],[-.03,-.7]]),.011,TR);
+  tube(g,curve([[-.1,-.04],[-.34,-.2],[-.34,-.45],[-.07,-.71]]),.011,TR);
+  const ru=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,.03,24),TR);ru.position.y=.04;g.add(ru)}
+ else if(K=='leaf'){bar(.16);S.forEach(s=>{wing(g,.55,.38,3,M,.06,0,0,.35,s,1,lc);wing(g,.32,.22,2,TR,.06,-.06,0,.2,s,-1,lc)})}
+ else if(K=='clay'){bar(1.0);collar();
+  S.forEach(s=>{if(!T.nd){tube(g,curve([[s*.4,-.04],[s*.6,-.12],[s*.68,-.3]]),.035,TR);spike(g,s*.68,-.3,s*.2,-1,.04,.18,TR)}spike(g,s*.52,-.04,s*.3,1,.03,.22,TR)});
+  if(!T.nf)finUp(.7,.35,4,TR)}
+ else if(K=='cross'){bar(.85,.14);S.forEach(s=>{const e=new THREE.Mesh(new THREE.BoxGeometry(.07,.3,.12),TR);e.position.set(s*.46,-.04,0);g.add(e);spike(g,s*.46,.11,0,1,.04,.12,TR);spike(g,s*.46,-.19,0,-1,.04,.12,TR)})}
+ else if(K=='ring'){bar(.3);const fr=new THREE.Mesh(new THREE.TorusGeometry(.3,.03,10,48),M);fr.scale.set((W+.1)/.3,1.4,1);fr.position.y=-.2;g.add(fr);S.forEach(s=>spike(g,s*.15,0,s*.3,1,.03,.2,TR))}
+ else if(K=='crescent'){bar(.14);const cr=new THREE.Mesh(new THREE.TorusGeometry(.42,.035,8,40,Math.PI),M);cr.rotation.z=Math.PI;cr.position.y=.3;g.add(cr);S.forEach(s=>spike(g,s*.42,.3,0,1,.04,.2,TR))}
+ else if(K=='double'){bar(.8);S.forEach(s=>{const b2=new THREE.Mesh(new THREE.BoxGeometry(.3,.06,.12),TR);b2.position.set(s*.35,.1,0);g.add(b2);const v=new THREE.Mesh(new THREE.BoxGeometry(.05,.2,.1),M);v.position.set(s*.42,.03,0);g.add(v)})}
+ else if(K=='rondel'){const d1=disc(.3,.04,-.045,TR);d1.scale.z=.8;const d2=disc(.17,.05,-.01,M);d2.scale.z=.8}
+ else if(K=='flame'){bar(.34);S.forEach(s=>{wing(g,.62,.8,3,M,.1,0,0,.5,s,1,lc);wing(g,.4,.5,2,M,.1,-.06,0,.4,s,-1,lc)})}
+ else if(K=='abyss'){bar(.3);S.forEach(s=>{wing(g,.7,.9,4,M,.08,0,0,.9,s,1,lc);wing(g,.5,.6,3,M,.08,-.07,0,.7,s,-1,lc);spike(g,s*.15,.03,s*.1,1,.03,.3,TR)})}
+ else{bar(.3);collar();
+  for(let k=0;k<4;k++){const sc=1-k*.2;S.forEach(s=>wing(g,.95*sc,.85*sc,6,k%2?TR:M,.09,-.02+k*.07,-k*.025,k*.13,s,1,lc))}
+  S.forEach(s=>wing(g,.5,.4,4,M,.09,-.07,-.03,0,s,-1,lc));fin(.9,.25,4,TR);
+  const h=new THREE.Mesh(new THREE.TorusGeometry(.6,.012,8,64),BAS(lc));h.position.set(0,.5,-.1);g.add(h)}
+ // 손잡이
+ const hm=MAT(T.grip,.1,.8),ym=(K=='iron'||K=='guard'||K=='viking')?M:TR;
+ const hd=new THREE.Mesh(new THREE.CylinderGeometry(.04,.045,.6,14),hm);hd.position.y=-.39;g.add(hd);
+ for(let k=0;k<8;k++){const r=new THREE.Mesh(new THREE.TorusGeometry(.046,.007,8,16),ym);r.rotation.x=Math.PI/2;r.position.y=-.14-k*.07;g.add(r)}
+ const py=-.73;
+ if(K=='iron'||K=='guard')disc(.075,.05,py,M);
+ else if(K=='viking'){disc(.1,.07,py,TR);disc(.06,.06,py-.06,TR)}
+ else if(K=='saber')spike(g,0,py+.03,0,-1,.06,.2,TR);
+ else if(K=='katana')disc(.05,.04,py+.02,TR);
+ else if(K=='rapier'){disc(.09,.03,py,TR);spike(g,0,py,0,-1,.03,.12,TR)}
+ else if(K=='leaf'){disc(.06,.04,py,TR);spike(g,0,py,0,-1,.05,.22,TR)}
+ else if(K=='clay'){disc(.12,.05,py,TR);spike(g,0,py,0,-1,.05,.15,TR)}
+ else if(K=='flame')spike(g,0,py+.03,0,-1,.07,.3,MAT(T.trim,.5,.4));
+ else if(K=='cross'){disc(.08,.05,py,TR);spike(g,0,py,0,-1,.03,.1,TR)}
+ else if(K=='ring')disc(.07,.07,py,M);
+ else if(K=='crescent')spike(g,0,py,0,-1,.07,.2,TR);
+ else if(K=='double'){disc(.1,.04,py,TR);disc(.05,.1,py-.06,TR)}
+ else if(K=='rondel')disc(.12,.04,py,TR);
+ else if(K=='abyss'){spike(g,0,py,0,-1,.06,.28,TR);S.forEach(s=>spike(g,0,py,s*.7,-.7,.03,.16,TR))}
+ else{spike(g,0,py,0,-1,.06,.25,TR);S.forEach(s=>spike(g,0,py,s*.8,-.6,.035,.18,TR))}
+ g.position.y=-(L-.73)/2;g.userData={L};
+ sword=g;pivot.add(g);
+ if(T.glow){const n=l>=19?220:120,pr=new Float32Array(n*3);
+  for(let i=0;i<n;i++){const a=Math.random()*6.28,r=.3+Math.random()*.9;pr[i*3]=Math.cos(a)*r;pr[i*3+1]=(Math.random()-.5)*4.2;pr[i*3+2]=Math.sin(a)*r}
+  const pgeo=new THREE.BufferGeometry();pgeo.setAttribute('position',new THREE.BufferAttribute(pr,3));
+  pts=new THREE.Points(pgeo,new THREE.PointsMaterial({color:T.glow,size:.06,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));pivot.add(pts)}
+ const c=new THREE.Color(T.glow||0x6b7488);
+ ring.material.color.copy(c);gl.color.copy(c);gl.intensity=T.glow?1.6:0;
+ document.documentElement.style.setProperty('--g','#'+c.getHexString());
+}
+
+// UI
+const $=id=>document.getElementById(id);
+let st={tries:0,ok:0,keep:0,brk:0,best:0},busy=false,logs=[];
+function ui(){
+ invUI();save();$('lv').textContent='+'+level;$('nm').textContent=tier.name;
+ $('stat').textContent='시도 '+st.tries+' · 성공 '+st.ok+' · 파괴 '+st.brk+' · 최고 +'+st.best;
+ if(level>=20){$('tx').textContent='최대 강화 달성!';$('btn').disabled=true;$('btn').textContent='20강 완성';return}
+ const r=R[level];$('tx').textContent=level+'강 → '+(level+1)+'강';
+ $('b1').style.width=r[0]+'%';$('b2').style.width=r[1]+'%';$('b3').style.width=r[2]+'%';
+ $('p1').textContent='성공 '+r[0]+'%';$('p2').textContent='유지 '+r[1]+'%';$('p3').textContent='파괴 '+r[2]+'%';
+ $('btn').disabled=busy;$('btn').textContent=busy?'강화 중...':'강화하기';
+}
+function log(t){logs.unshift(t);logs=logs.slice(0,2);$('log').innerHTML=logs.join('<br>')}
+function say(t,col,f){const m=$('msg');m.textContent=t;m.style.color=col;m.classList.remove('s');void m.offsetWidth;m.classList.add('s');
+ const fl=$('fl');fl.style.setProperty('--f',f);fl.classList.remove('s');void fl.offsetWidth;fl.classList.add('s')}
+
+let shards=[],shake=0,drag=false,lx=0,ry=0.6,vy=.006,pulse=0;
+function shatter(){
+ const m=new THREE.MeshStandardMaterial({color:tier.blade,metalness:1,roughness:.2,envMapIntensity:1.5});
+ for(let i=0;i<42;i++){const s=new THREE.Mesh(new THREE.TetrahedronGeometry(.05+Math.random()*.1),m);
+  s.position.set((Math.random()-.5)*.3,(Math.random()-.5)*sword.userData.L*.8+BASE,0);
+  s.userData={v:new THREE.Vector3((Math.random()-.5)*4,Math.random()*3+.5,(Math.random()-.5)*3),r:new THREE.Vector3(Math.random()*8,Math.random()*8,Math.random()*8),life:1.6};
+  scene.add(s);shards.push(s)}
+}
+function enhance(){
+ if(busy||level>=20)return;busy=true;st.tries++;ui();shake=1;
+ setTimeout(()=>{
+  const [s,k]=R[level],x=Math.random()*100;
+  shake=0;
+  if(x<s){if(level==0)line=Math.floor(Math.random()*LINES.length);level++;st.ok++;st.best=Math.max(st.best,level);buildSword(level);pulse=1;
+   say('강화 성공! +'+level,'#4ade80','#ffffff');log(''+(level-1)+'강 → '+level+'강 성공');}
+  else if(x<s+k){st.keep++;say('강화 유지','#facc15','#facc15');log(''+level+'강 유지 (변화 없음)');}
+  else{st.brk++;shatter();sword.visible=false;if(pts)pts.visible=false;say('검이 파괴되었습니다','#f87171','#ff2a2a');
+   log(''+level+'강 검 파괴! 0강부터 다시 시작');const prev=level;level=0;
+   setTimeout(()=>{buildSword(0);busy=false;ui()},800);ui();return}
+  busy=false;ui();
+ },450);
+}
+let inv=[],shown=false;const MAXI=10;
+function save(){try{localStorage.setItem('swordSave2',JSON.stringify({level,line,inv,st}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('swordSave2')||localStorage.getItem('swordSave')||'null');if(d){level=Math.min(20,Math.max(0,d.level|0));line=(d.line|0)%LINES.length;
+ inv=Array.isArray(d.inv)?d.inv.slice(0,MAXI).map(x=>typeof x=='number'?{lv:Math.min(20,Math.max(1,x|0)),ln:0}:{lv:Math.min(20,Math.max(1,x.lv|0)),ln:(x.ln|0)%LINES.length}):[];if(d.st)st=d.st}}catch(e){}}
+function invUI(){
+ $('inb').textContent='인벤토리 '+inv.length+'/'+MAXI;$('stb').disabled=busy||level<=0;
+ const l=$('invl');l.innerHTML=inv.length?'':'<div class="em">보관된 검이 없어요</div>';
+ inv.forEach((it,i)=>{const r=document.createElement('div');r.className='it';r.innerHTML='<span><b>+'+it.lv+'</b> '+tierOf(it.lv,it.ln).name+'</span>';
+  const b=document.createElement('button');b.textContent='꺼내기';b.disabled=busy;b.onclick=()=>takeOut(i);r.appendChild(b);l.appendChild(r)})}
+function storeSword(){
+ if(busy)return;
+ if(level<=0){log('0강 검은 보관할 수 없어요');return}
+ if(inv.length>=MAXI){log('인벤토리가 가득 찼어요');return}
+ inv.push({lv:level,ln:line});log('+'+level+' '+tier.name+' 보관 완료. 새 0강 검이 나왔어요');level=0;buildSword(0);ui()}
+function takeOut(i){
+ if(busy)return;const it=inv[i],old={lv:level,ln:line};
+ if(old.lv>0)inv[i]=old;else inv.splice(i,1);
+ level=it.lv;line=it.ln;buildSword(level);log('+'+it.lv+' '+tier.name+' 꺼냈어요'+(old.lv>0?' (+'+old.lv+' 검은 보관함으로)':''));ui()}
+$('stb').onclick=storeSword;
+$('inb').onclick=()=>{shown=!shown;$('inv').style.display=shown?'block':'none'};
+$('ic').onclick=()=>{shown=false;$('inv').style.display='none'};
+$('btn').onclick=enhance;
+$('rs').onclick=()=>{if(busy)return;level=0;st={tries:0,ok:0,keep:0,brk:0,best:0};logs=[];$('log').innerHTML='';buildSword(0);ui()};
+cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX});
+addEventListener('pointerup',()=>drag=false);
+addEventListener('pointermove',e=>{if(drag){ry+=(e.clientX-lx)*.01;lx=e.clientX}});
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?52:40;cam.position.z=w<h?9.5:8.2;cam.updateProjectionMatrix();BASE=w<h?1.0:.4;ring.position.y=BASE-2.6}
+addEventListener('resize',resize);resize();
+
+const clock=new THREE.Clock();
+function loop(){
+ const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ if(!drag)ry+=vy;
+ pivot.rotation.y=ry;pivot.rotation.x=.08;
+ pivot.position.y=Math.sin(t*1.3)*.05+BASE;
+ if(shake>0){pivot.position.x=(Math.random()-.5)*.08;pivot.position.y+=(Math.random()-.5)*.08;gl.intensity=2+Math.sin(t*40)*1.5;
+  gl.color.set(0xffa040)}else{pivot.position.x=0;
+  if(pulse>0){pulse-=dt*1.5;gl.intensity=(tier.glow?1.6:0)+Math.max(pulse,0)*6;gl.color.set(tier.glow||0xffffff)}}
+ if(pts){const a=pts.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)+dt*.5;if(y>2.2)y=-2.2;a.setY(i,y)}a.needsUpdate=true}
+ for(let i=shards.length-1;i>=0;i--){const s=shards[i],d=s.userData;d.life-=dt;d.v.y-=6*dt;s.position.addScaledVector(d.v,dt);
+  s.rotation.x+=d.r.x*dt;s.rotation.y+=d.r.y*dt;if(d.life<=0){scene.remove(s);shards.splice(i,1)}}
+ renderer.render(scene,cam);requestAnimationFrame(loop);
+}
+load();buildSword(level);ui();log('검을 강화해 20강에 도전하세요!');loop();
+</script>
+</body>
+</html>
