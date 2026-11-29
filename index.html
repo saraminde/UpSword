@@ -64,21 +64,21 @@ body.fever{box-shadow:inset 0 0 90px rgba(255,190,50,.35)}
 #tl button{background:rgba(14,17,24,.55);border:1px solid rgba(255,255,255,.22);border-radius:10px}
 #inc{position:absolute;right:4px;bottom:2px;font-size:10px;font-weight:800;color:#fff;text-shadow:0 0 3px #000}
 #stat{display:none}
-#tl button,#rs,#sb{position:absolute;position:relative;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:16px;color:#fff;overflow:hidden;
+#tl button,#rs,#sb,#hb,#dxb{position:absolute;position:relative;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:16px;color:#fff;overflow:hidden;
  background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.06));
  -webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
  border:1px solid rgba(255,255,255,.3);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 1px rgba(255,255,255,.1),0 8px 22px rgba(0,0,0,.4);
  transition:transform .15s ease,background .2s ease}
-#rs,#sb{position:absolute;right:12px}
+#rs,#sb,#hb,#dxb{position:absolute;right:12px}
 #rs{top:calc(12px + env(safe-area-inset-top,0px))}
 #sb{top:calc(64px + env(safe-area-inset-top,0px))}
-#tl button::before,#rs::before,#sb::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 70% at 25% 0%,rgba(255,255,255,.38),transparent 55%);pointer-events:none}
-#tl button:active:not(:disabled),#rs:active,#sb:active{transform:scale(.93)}
+#tl button::before,#rs::before,#sb::before,#hb::before,#dxb::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 70% at 25% 0%,rgba(255,255,255,.38),transparent 55%);pointer-events:none}
+#tl button:active:not(:disabled),#rs:active,#sb:active,#hb:active,#dxb:active{transform:scale(.93)}
 #rs svg,#sb svg{width:26px;height:26px;display:block;position:relative;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 #tl svg{position:relative}
 #inc{z-index:1}
-#inv,#up,#sy,#sp .card,.rt{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.05))!important;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.4)}
+#inv,#up,#sy,#hp,#dx,#sp .card,.rt{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.05))!important;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.4)}
 #cd{display:none;position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:40;align-items:center;justify-content:center}
 #cd .card{width:min(300px,86%);padding:18px 16px 14px;border-radius:20px;display:flex;flex-direction:column;gap:16px;text-align:center;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 40px rgba(0,0,0,.5)}
 #cdm{font-size:15px;line-height:1.55;white-space:pre-line}
@@ -91,17 +91,44 @@ body.fever{box-shadow:inset 0 0 90px rgba(255,190,50,.35)}
 .fz:disabled{opacity:.5}
 #sy .it button{background:var(--panel);color:var(--tx);border:1px solid #2b3140;border-radius:8px;padding:6px 10px;font-size:12px;font-family:inherit;cursor:pointer}
 #sy .it button:disabled{opacity:.55}
+
+:root{--gl:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06));--gb:rgba(255,255,255,.26);--gs:inset 0 1px 0 rgba(255,255,255,.5),0 6px 18px rgba(0,0,0,.35)}
+#tl svg,#rs svg,#sb svg,#hb svg,#dxb svg{width:26px;height:26px;display:block;position:relative;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+#inv button,#up button,#sy button,#sp button,#cd button{background:var(--gl)!important;color:#fff!important;border:1px solid var(--gb)!important;border-radius:12px!important;padding:7px 12px;font-size:12.5px;font-family:inherit;box-shadow:var(--gs);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer}
+#inv button:disabled,#up button:disabled,#sy button:disabled,#sp button:disabled,#cd button:disabled{opacity:.4;cursor:default}
+#inv button.dl,#cdy{background:linear-gradient(145deg,rgba(248,113,113,.42),rgba(248,113,113,.12))!important;border-color:rgba(248,113,113,.65)!important;color:#ffd6d6!important}
+#sy .fz{background:linear-gradient(145deg,rgba(255,214,120,.5),rgba(240,160,50,.2))!important;border-color:rgba(255,224,150,.7)!important;font-size:14px;font-weight:800;padding:11px}
+.hd b{font-size:15px;font-weight:700}
+.em{color:rgba(255,255,255,.6)}
+.it,.ur{border-color:rgba(255,255,255,.12)}
+#sp input[type=text],#sp select{background:rgba(255,255,255,.08)!important;border:1px solid var(--gb)!important;color:#fff!important;border-radius:10px}
+#sp input[type=range]{accent-color:#fff}
+#btn{color:#fff;background:linear-gradient(145deg,rgba(255,214,120,.58),rgba(240,160,50,.28));border:1px solid rgba(255,230,160,.55);border-radius:18px;position:relative;overflow:hidden;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px rgba(240,160,50,.22);text-shadow:0 1px 3px rgba(0,0,0,.45);letter-spacing:.5px}
+#btn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.3),transparent 55%);pointer-events:none}
+#hb{top:calc(116px + env(safe-area-inset-top,0px))}
+#dxb{top:calc(168px + env(safe-area-inset-top,0px))}
+#hp,#dx{display:none;position:absolute;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top,0px));bottom:100px;overflow:auto;padding:14px;border-radius:20px;z-index:25}
+#hp button,#dx button{background:var(--gl)!important;color:#fff!important;border:1px solid var(--gb)!important;border-radius:12px!important;padding:7px 12px;font-size:12.5px;font-family:inherit;cursor:pointer}
+.hs h4{margin:14px 0 4px;font-size:13px;color:#ffe9a8}
+.hs p{margin:0;font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.85)}
+.hs p.up{margin:0 0 4px}.hs p.up b{color:#9fe0ff}
+.dg{margin:14px 0 2px;font-size:13px;color:#ffe9a8;font-weight:700}
+.dr{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13px}
+.dr i{display:block;width:16px;height:16px;border-radius:4px;flex:none}
+.dr .rg{margin-left:auto;color:rgba(255,255,255,.55);font-size:12px}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="top"><div id="lv">+0</div><div id="nm"></div><div id="stat"></div><div id="fv"><div id="dm"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="ft"></div></div></div>
-<div id="tl"><button id="stb" title="검 생성" aria-label="검 생성"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="s1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fb4d3"/></linearGradient><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#e0a93b"/></linearGradient></defs><path d="M15 2.5 L18.4 17.5 H11.6 Z" fill="url(#s1)"/><path d="M15 5 V17" stroke="#8aa0c2" stroke-width=".9" stroke-linecap="round" fill="none"/><rect x="7.5" y="17.5" width="15" height="3" rx="1.5" fill="url(#s2)"/><rect x="13.3" y="20.5" width="3.4" height="6" rx="1" fill="#8a5632"/><rect x="11.8" y="26" width="6.4" height="2.8" rx="1.4" fill="url(#s2)"/><path d="M26 3.5 V10 M22.8 6.75 H29.2" stroke="#7cf5a0" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button><button id="inb" title="인벤토리" aria-label="인벤토리"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bagA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ae68"/><stop offset="1" stop-color="#c46a2a"/></linearGradient><linearGradient id="bagB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e08c47"/><stop offset="1" stop-color="#a85a22"/></linearGradient></defs><path d="M12 9 V7 Q12 4 16 4 Q20 4 20 7 V9" stroke="#d99a5c" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M9.5 8.5 H22.5 Q25 8.5 25 11 V25 Q25 28.5 21.5 28.5 H10.5 Q7 28.5 7 25 V11 Q7 8.5 9.5 8.5 Z" fill="url(#bagA)"/><path d="M7 14 Q16 20 25 14 V11 Q25 8.5 22.5 8.5 H9.5 Q7 8.5 7 11 Z" fill="url(#bagB)"/><rect x="11" y="20.5" width="10" height="6" rx="2" fill="#b8601f"/><rect x="14.4" y="15.4" width="3.2" height="3.2" rx=".9" fill="#ffe29a"/></svg><span id="inc">1</span></button><button id="upb" title="업그레이드" aria-label="업그레이드"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="u1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6f5b5"/><stop offset="1" stop-color="#2fb360"/></linearGradient></defs><path d="M16 3 L26 14 H20 V22 H12 V14 H6 Z" fill="url(#u1)"/><rect x="10" y="25" width="12" height="2.8" rx="1.4" fill="#7ee09a"/></svg></button><button id="syb" title="합성" aria-label="합성"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="fz1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fb4d3"/></linearGradient></defs><path d="M5 5 L9 4 L27 22 L24 25 Z" fill="url(#fz1)"/><path d="M27 5 L23 4 L5 22 L8 25 Z" fill="url(#fz1)"/><path d="M4 24 L8 28 M28 24 L24 28" stroke="#e0a93b" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M16 9 L17.3 13.7 L22 15 L17.3 16.3 L16 21 L14.7 16.3 L10 15 L14.7 13.7 Z" fill="#ffe48a"/></svg></button></div>
+<div id="tl"><button id="stb" title="검 생성" aria-label="검 생성"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M15 2.5 L18.6 17.5 H11.4 Z"/><rect x="7.5" y="17.5" width="15" height="3.2" rx="1.5"/><rect x="13.3" y="20.7" width="3.4" height="6" rx="1" opacity=".75"/><rect x="11.8" y="26.2" width="6.4" height="2.8" rx="1.4"/><path d="M26 3.5 V10 M22.8 6.75 H29.2" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button><button id="inb" title="인벤토리" aria-label="인벤토리"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M12 9 V7 Q12 4 16 4 Q20 4 20 7 V9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M9.5 8.5 H22.5 Q25 8.5 25 11 V25 Q25 28.5 21.5 28.5 H10.5 Q7 28.5 7 25 V11 Q7 8.5 9.5 8.5 Z"/><path d="M7 14 Q16 20 25 14" stroke="#000" stroke-opacity=".28" stroke-width="1.6" fill="none"/><rect x="11" y="20.5" width="10" height="6" rx="2" fill="#000" fill-opacity=".25"/><rect x="14.4" y="15.4" width="3.2" height="3.2" rx=".9" fill="#000" fill-opacity=".25"/></svg><span id="inc">1</span></button><button id="upb" title="업그레이드" aria-label="업그레이드"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M16 3 L26 14 H20 V22 H12 V14 H6 Z"/><rect x="10" y="25" width="12" height="2.8" rx="1.4" opacity=".85"/></svg></button><button id="syb" title="합성" aria-label="합성"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M5 5 L9 4 L27 22 L24 25 Z"/><path d="M27 5 L23 4 L5 22 L8 25 Z"/><path d="M4 24 L8 28 M28 24 L24 28" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg></button></div>
 <div id="up"><div class="hd"><b>업그레이드</b><button id="upc">닫기</button></div><div id="upl"></div></div>
 <div id="cd"><div class="card"><div id="cdm"></div><div class="row"><button id="cdn">취소</button><button id="cdy">삭제</button></div></div></div>
 <div id="sy"><div class="hd"><b>합성</b><button id="syc">닫기</button></div><div class="em">20강 검에 15강 이상 검을 합쳐 21강 검을 만들어요</div><div id="syl"></div></div>
+<div id="hp"><div class="hd"><b>도움말</b><button id="hpc">닫기</button></div><div id="hpl"></div></div>
+<div id="dx"><div class="hd"><b>도감 <span id="dxc"></span></b><button id="dxx">닫기</button></div><div id="dxl"></div></div>
 <div id="inv"><div class="hd"><b>인벤토리 <span id="ivc"></span></b><button id="ic">닫기</button></div><div id="invl"></div></div>
-<button id="rs" title="초기화" aria-label="초기화"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="r1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset="1" stop-color="#4a8cff"/></linearGradient></defs><path d="M26 16 A10 10 0 1 1 22.5 8.4" stroke="url(#r1)" stroke-width="2.8" stroke-linecap="round" fill="none"/><path d="M24 3.5 V9.8 H17.7" stroke="url(#r1)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button><button id="sb" title="설정" aria-label="설정"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9aa8bd"/></linearGradient></defs><path d="M24.89 13.62 L28.05 14.09 L28.05 17.91 L24.89 18.38 L23.97 20.60 L25.87 23.17 L23.17 25.87 L20.60 23.97 L18.38 24.89 L17.91 28.05 L14.09 28.05 L13.62 24.89 L11.40 23.97 L8.83 25.87 L6.13 23.17 L8.03 20.60 L7.11 18.38 L3.95 17.91 L3.95 14.09 L7.11 13.62 L8.03 11.40 L6.13 8.83 L8.83 6.13 L11.40 8.03 L13.62 7.11 L14.09 3.95 L17.91 3.95 L18.38 7.11 L20.60 8.03 L23.17 6.13 L25.87 8.83 L23.97 11.40 Z M20.2 16 A4.2 4.2 0 1 0 11.8 16 A4.2 4.2 0 1 0 20.2 16 Z" fill="url(#g1)" fill-rule="evenodd"/></svg></button>
+<button id="rs" title="초기화" aria-label="초기화"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M26 16 A10 10 0 1 1 22.5 8.4"/><path d="M24 3.5 V9.8 H17.7"/></svg></button><button id="sb" title="설정" aria-label="설정"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M24.89 13.62 L28.25 14.06 L28.25 17.94 L24.89 18.38 L23.97 20.60 L26.03 23.29 L23.29 26.03 L20.60 23.97 L18.38 24.89 L17.94 28.25 L14.06 28.25 L13.62 24.89 L11.40 23.97 L8.71 26.03 L5.97 23.29 L8.03 20.60 L7.11 18.38 L3.75 17.94 L3.75 14.06 L7.11 13.62 L8.03 11.40 L5.97 8.71 L8.71 5.97 L11.40 8.03 L13.62 7.11 L14.06 3.75 L17.94 3.75 L18.38 7.11 L20.60 8.03 L23.29 5.97 L26.03 8.71 L23.97 11.40 Z M20.2 16 A4.2 4.2 0 1 0 11.8 16 A4.2 4.2 0 1 0 20.2 16 Z" fill-rule="evenodd"/></svg></button><button id="hb" title="도움말" aria-label="도움말"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M11 12 Q11 6.5 16 6.5 Q21 6.5 21 11.2 Q21 14.4 17.6 16.4 Q16 17.4 16 20" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="25.6" r="2"/></svg></button><button id="dxb" title="도감" aria-label="도감"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M3 7 Q9.5 4.5 15 8 V27 Q9.5 23.5 3 26 Z"/><path d="M29 7 Q22.5 4.5 17 8 V27 Q22.5 23.5 29 26 Z"/><path d="M6.5 11 Q10 10 12 11.4 M6.5 15 Q10 14 12 15.4 M20 11.4 Q22 10 25.5 11 M20 15.4 Q22 14 25.5 15" stroke="#000" stroke-opacity=".3" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></button>
 <div id="sp"><div class="card">
  <div class="hd"><b>설정</b><button id="sc">닫기</button></div>
  <label>효과음 크기 <b id="vv">60</b></label>
@@ -127,7 +154,7 @@ body.fever{box-shadow:inset 0 0 90px rgba(255,190,50,.35)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // 강화표: [성공, 유지, 파괴]
-const R=[[100,0,0],[90,10,0],[80,20,0],[70,28,2],[60,35,5],[50,40,10],[45,45,10],[40,50,10],[35,55,10],[30,60,10],[25,65,10],[22,68,10],[20,70,10],[18,72,10],[15,75,10],[12,78,10],[10,80,10],[8,82,10],[6,84,10],[4,85,11]];
+const R=[[100,0,0],[90,10,0],[80,20,0],[70,28,2],[60,35,5],[50,42,8],[45,45,10],[40,50,10],[35,55,10],[30,60,10],[25,65,10],[22,68,10],[20,70,10],[18,72,10],[15,75,10],[12,78,10],[10,80,10],[8,82,10],[6,82,12],[6,79,15]];
 const TIERS=[
  {n:0,k:'iron',name:'녹슨 검',c1:0x8d9197,c2:0xa7abb1,m:.7,r:.6,metal:0x4a3a2c,trim:0x6a5a48,glow:null,inlay:null,wm:1,rust:1,grip:0x2b1a12},
  {n:1,k:'iron',name:'견습생의 철검',c1:0x7b7f86,c2:0xaab0b8,m:.85,r:.4,metal:0x5a4a3a,trim:0x7a6a58,glow:null,inlay:null,wm:1,grip:0x2b1a12},
@@ -295,7 +322,7 @@ function z21(T,g,L,W,ofs){
 function buildSword(l){
  if(sword){pivot.remove(sword);sword.traverse(o=>{o.geometry&&o.geometry.dispose()})}
  zClear();if(pts){pivot.remove(pts);pts=null}
- tier=tierOf(l);const T=tier,i0=TIERS.indexOf(T),g=new THREE.Group(),S=[-1,1];
+ tier=tierOf(l);mark(tier.name);const T=tier,i0=TIERS.indexOf(T),g=new THREE.Group(),S=[-1,1];
  const L=(2.0+l*.055)*(T.lm||1),W=(.15+l*.004)*T.wm,Th=.03+l*.0008,N=T.jag?44:26;
  const tp=T.tp==null?.22:T.tp,ts=1-(T.tl||.12),wf=u=>u<ts?W*(1-tp*u):W*(1-tp*ts)*(1-u)/(1-ts);
  const tf=u=>u<ts?Th*(1-.4*u):Th*(1-.4*ts)*(1-u)/(1-ts);
@@ -424,7 +451,7 @@ function ui(){
  $('lv').textContent='+'+level;$('nm').textContent=tier.name;
  $('stat').textContent='시도 '+st.tries+' · 성공 '+st.ok+' · 파괴 '+st.brk+' · 최고 +'+st.best;
  if(level>=20){$('tx').textContent='최대 강화 달성!';$('b1').style.width=$('b2').style.width=$('b3').style.width='0%';$('p1').textContent=$('p2').textContent=$('p3').textContent='';$('btn').disabled=true;$('btn').textContent=level+'강 완성';return}
- const r=R[level];$('tx').textContent=level+'강 → '+(level+1)+'강';
+ const r0=R[level],r=fever?[r0[0],r0[1]+r0[2],0]:r0;$('tx').textContent=level+'강 → '+(level+1)+'강';
  $('b1').style.width=r[0]+'%';$('b2').style.width=r[1]+'%';$('b3').style.width=r[2]+'%';
  $('p1').textContent='성공 '+r[0]+'%';$('p2').textContent='유지 '+r[1]+'%';$('p3').textContent='파괴 '+r[2]+'%';
  $('btn').disabled=busy||lock;$('btn').textContent=busy?'강화 중...':lock?'잠시만...':fever?'강화하기 (피버!)':'강화하기';
@@ -456,12 +483,12 @@ function enhance(){
  },prot?fdel():450);
 }
 let inv=[],shown=false;const MAXI=10;
-function save(){try{localStorage.setItem('swordSave2',JSON.stringify({level,line,has,fc:fcount,up:UP,inv,st}))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem('swordSave2')||localStorage.getItem('swordSave')||'null');if(d){has=d.has!==false;level=Math.min(21,Math.max(0,d.level|0));line=nl(d.line);
+function save(){try{localStorage.setItem('swordSave2',JSON.stringify({level,line,has,fc:fcount,up:UP,seen:[...seen],inv,st}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('swordSave2')||localStorage.getItem('swordSave')||'null');if(d){has=d.has!==false;if(d.seen)d.seen.forEach(n=>seen.add(n));level=Math.min(21,Math.max(0,d.level|0));line=nl(d.line);
  inv=Array.isArray(d.inv)?d.inv.slice(0,50).map(x=>typeof x=='number'?{lv:Math.min(21,Math.max(0,x|0)),ln:0,fc:0}:{lv:Math.min(21,Math.max(0,x.lv|0)),ln:nl(x.ln),fc:Math.min(8,Math.max(0,x.fc|0))}):[];if(d.st)st=d.st;if(d.up){['fs','cs'].forEach(k=>UP[k]=Math.min(3,Math.max(0,d.up[k]|0)));UP.fr=d.up.fr?1:0}fcount=Math.min(need(),Math.max(0,d.fc|0))}}catch(e){}}
 let has=true;
 function invUI(){
- const cnt=inv.length+(has?1:0),full=cnt>=MAXI;
+ const cnt=inv.length+(has?1:0),full=cnt>=MAXI;inv.forEach(it=>mark(tierOf(it.lv,it.ln).name));
  $('inc').textContent=cnt;$('inc').style.color=full?'#ff4d4d':'#fff';$('inb').title='인벤토리 '+cnt+'/'+MAXI;$('stb').disabled=busy;
  $('ivc').textContent=cnt+'/'+MAXI;$('ivc').style.color=full?'#ff6b6b':'';
  const l=$('invl');l.innerHTML=cnt?'':'<div class="em">검이 없어요</div>';
@@ -475,6 +502,42 @@ function invUI(){
  inv.forEach((it,i)=>row(it.lv,it.ln,false,i));
  if($('up').style.display=='block')upUI();if($('sy').style.display=='block')syUI()}
 function clearSword(){zClear();if(sword){pivot.remove(sword);sword.traverse(o=>{o.geometry&&o.geometry.dispose()});sword=null}pts=null;GI=0;gl.intensity=0;ring.material.color.set(0x333333);document.documentElement.style.setProperty('--g','#888')}
+let seen=new Set();
+const mark=n=>{if(n)seen.add(n)};
+const HELP=[
+ ['강화','강화하기 버튼으로 검을 한 단계씩 올려요. 단계마다 성공, 유지, 파괴 확률이 달라요. 확률은 화면 아래 막대에서 확인해요. 파괴되면 검이 사라지고, 검 생성 버튼을 눌러야 새 검이 나와요. 20강이 최대 강화예요.'],
+ ['피버타임','강화하기를 8번 누르면 검 이름 아래 다이아몬드 8개가 모두 채워져요. 그다음 강화부터 5초 동안 피버타임이 시작돼요. 피버타임 중에는 검이 파괴되지 않고 파괴 확률도 0%로 표시돼요. 끝나면 0.5초 동안 버튼이 잠겨요. 다이아몬드는 검마다 따로 저장돼요.'],
+ ['검 생성과 인벤토리','검 생성 버튼은 새 검을 만들고, 들고 있던 검은 인벤토리에 넣어요. 인벤토리(가방)에는 사용 중인 검을 포함해 최대 10자루가 들어가요. 꺼내기로 검을 바꾸고, 삭제로 지울 수 있어요. 10자루가 차면 숫자가 빨간색으로 바뀌어요.'],
+ ['업그레이드','인벤토리에 있는 검을 소비해서 영구 효과를 얻어요(사용 중인 검은 못 써요). 피버 강화 속도는 3번까지 가능하고 15강, 17강, 19강 이상 검이 필요해요. 피버타임 중 강화 간격이 점점 빨라져요. 생성 검 시작 단계도 3번까지 가능하고 필요한 검은 같아요. 새 검이 2강, 4강, 6강에서 시작해요. 피버 필요 횟수 감소는 한 번만 가능하고 19강 이상 검이 필요해요. 다이아몬드가 8개에서 6개로 줄어요.'],
+ ['합성','20강 검 하나와 재료 검 하나를 합쳐서 21강 검을 만들어요. 재료가 15강에서 19강이면 성공 확률이 10%이고, 20강이면 100%예요. 성공하면 두 검이 사라지고 21강 검 5종 중 하나가 랜덤으로 나와요. 실패하면 재료 검만 사라져요.'],
+ ['21강 검','더 이상 강화할 수 없는 최종 검이에요. 5종 모두 모양과 이펙트가 서로 달라요. 합성으로만 얻을 수 있어요.'],
+ ['도감','지금까지 만나 본 검이 기록돼요. 아직 못 본 검은 ???로 보여요. A, B, C 계열과 21강 검을 모두 모아 보세요. 6강부터는 계열이 랜덤으로 정해져요.'],
+ ['설정','효과음 크기를 조절하고 코드를 입력할 수 있어요.']];
+const UPDATES=[
+ ['2026-11-29','도움말 버튼과 도감 버튼을 추가했어요.'],
+ ['2026-11-29','버튼 아이콘을 흰색의 굵은 그림으로 바꾸고, 모든 창을 유리 질감으로 통일했어요.'],
+ ['2026-11-29','피버타임 중 확률 표시에서 파괴를 0%로 보여줘요.'],
+ ['2026-11-29','확률 조정: 5강→6강 파괴 8%, 18강→19강 파괴 12%, 19강→20강 성공 6%와 파괴 15%.'],
+ ['2026-11-29','카타나 같은 한쪽 날검의 칼등을 두껍고 뭉툭하게 바꿨어요.'],
+ ['2026-11-29','합성 기능과 21강 검 5종을 추가했어요.'],
+ ['이전','검 생성, 인벤토리 삭제와 확인 창, 최대 10자루, 업그레이드, 피버타임 다이아몬드를 추가했어요.']];
+function helpUI(){
+ const el=$('hpl');
+ el.innerHTML='<div class="hs">'+HELP.map(h=>'<h4>'+h[0]+'</h4><p>'+h[1]+'</p>').join('')+'<h4>업데이트 내역</h4>'+UPDATES.map(u=>'<p class="up"><b>'+u[0]+'</b> '+u[1]+'</p>').join('')+'</div>'}
+function dexUI(){
+ const el=$('dxl');el.innerHTML='';
+ const gs=[['A 계열',TIERS,0],['B 계열',LB,5],['C 계열',LC,5],['21강 검',V21,0]],all=new Set();
+ gs.forEach(g=>g[1].forEach(t=>{if(t.n>=g[2])all.add(t.name)}));
+ let c=0;all.forEach(n=>{if(seen.has(n))c++});$('dxc').textContent=c+'/'+all.size;
+ gs.forEach(g=>{const h=document.createElement('div');h.className='dg';h.textContent=g[0];el.appendChild(h);
+  g[1].forEach((x,i)=>{if(x.n<g[2])return;const nx=g[1][i+1],st=g[2]?Math.max(x.n,6):x.n,rg=nx?(nx.n-1>st?st+'~'+(nx.n-1):''+st)+'강':st+'강',ok=seen.has(x.name),hx=v=>'#'+v.toString(16).padStart(6,'0');
+   const r=document.createElement('div');r.className='dr';r.style.opacity=ok?1:.45;
+   r.innerHTML='<i style="background:'+(ok?'linear-gradient(135deg,'+hx(x.c1)+','+hx(x.c2)+')':'#555')+'"></i><span>'+(ok?x.name:'???')+'</span><span class="rg">'+rg+'</span>';el.appendChild(r)})})}
+function hideP(){['inv','up','sy','hp','dx'].forEach(i=>$(i).style.display='none');shown=false}
+$('hb').onclick=()=>{const o=$('hp').style.display!='block';hideP();if(o){helpUI();$('hp').style.display='block'}};
+$('hpc').onclick=()=>{$('hp').style.display='none'};
+$('dxb').onclick=()=>{const o=$('dx').style.display!='block';hideP();if(o){dexUI();$('dx').style.display='block'}};
+$('dxx').onclick=()=>{$('dx').style.display='none'};
 function createSword(){
  if(busy)return;
  if(inv.length+(has?1:0)>=MAXI){say('인벤토리가 가득 찼어요','#f87171',null);return}
@@ -556,9 +619,9 @@ function doUp(k,i){
  if(UP[k]>=u[2]||!inv[i]||inv[i].lv<u[3][UP[k]])return;
  inv.splice(i,1);UP[k]++;pk=null;cf=-1;fcount=Math.min(fcount,need());if(k=='cs'&&has&&level==0){level=startLv();line=level>=6?Math.floor(Math.random()*LINES.length):0;buildSword(level)}ui();upUI();SFX.ok()}
 $('stb').onclick=createSword;
-$('inb').onclick=()=>{shown=!shown;$('inv').style.display=shown?'block':'none';if(shown){$('up').style.display='none';$('sy').style.display='none'}};
-$('upb').onclick=()=>{const o=$('up').style.display!='block';$('up').style.display=o?'block':'none';if(o){shown=false;$('inv').style.display='none';$('sy').style.display='none';pk=null;cf=-1;upUI()}};
-$('syb').onclick=()=>{const o=$('sy').style.display!='block';$('sy').style.display=o?'block':'none';if(o){shown=false;$('inv').style.display='none';$('up').style.display='none';sb=null;sm=null;syUI()}};
+$('inb').onclick=()=>{$('hp').style.display=$('dx').style.display='none';shown=!shown;$('inv').style.display=shown?'block':'none';if(shown){$('up').style.display='none';$('sy').style.display='none'}};
+$('upb').onclick=()=>{$('hp').style.display=$('dx').style.display='none';const o=$('up').style.display!='block';$('up').style.display=o?'block':'none';if(o){shown=false;$('inv').style.display='none';$('sy').style.display='none';pk=null;cf=-1;upUI()}};
+$('syb').onclick=()=>{$('hp').style.display=$('dx').style.display='none';const o=$('sy').style.display!='block';$('sy').style.display=o?'block':'none';if(o){shown=false;$('inv').style.display='none';$('up').style.display='none';sb=null;sm=null;syUI()}};
 $('syc').onclick=()=>{$('sy').style.display='none'};
 $('upc').onclick=()=>{$('up').style.display='none'};
 $('ic').onclick=()=>{shown=false;$('inv').style.display='none'};
