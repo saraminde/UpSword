@@ -44,17 +44,7 @@ html,body{height:100%;margin:0;background:radial-gradient(ellipse at 50% 35%,#1d
 #sp input[type=range]{width:100%}
 .row{display:flex;gap:6px}.row button{flex:1}
 .sec{border-top:1px solid #222836;padding-top:8px;display:flex;flex-direction:column;gap:6px}
-#fv{margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:6px}
-#dm{display:flex;gap:7px}
-#dm i{display:block;width:7px;height:7px;transform:rotate(45deg);border:1px solid #8a8466;background:transparent;transition:background .2s,box-shadow .2s}
-#dm i.on{background:#fff4b0;border-color:#fff4b0;box-shadow:0 0 6px rgba(255,244,176,.6)}
-#ft{font-size:15px;font-weight:800;color:#ffe28a;text-shadow:0 0 10px #ffb300;min-height:18px}
-body.fever #dm i{animation:fvp .5s ease-in-out infinite alternate}
-@keyframes fvp{to{transform:rotate(45deg) scale(1.3)}}
-body.fever #btn{background:linear-gradient(90deg,#ff4d4d,#ffa94d,#ffe94d,#4dff88,#4dc3ff,#9b6bff,#ff4dd2,#ff4d4d);background-size:200% 100%;animation:rb 1s linear infinite;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
-@keyframes rb{to{background-position:200% 0}}
 #log{display:none!important}
-body.fever{box-shadow:inset 0 0 90px rgba(255,190,50,.35)}
 .ur{border-top:1px solid #222836;padding:8px 0;display:flex;flex-direction:column;gap:6px;font-size:13px}
 .ur button{align-self:flex-start;background:var(--panel);color:var(--tx);border:1px solid #2b3140;border-radius:8px;padding:6px 10px;font-size:12px;font-family:inherit;cursor:pointer}
 .ur button:disabled,#up .it button:disabled{opacity:.45;cursor:default}
@@ -64,17 +54,17 @@ body.fever{box-shadow:inset 0 0 90px rgba(255,190,50,.35)}
 #tl button{background:rgba(14,17,24,.55);border:1px solid rgba(255,255,255,.22);border-radius:10px}
 #inc{position:absolute;right:4px;bottom:2px;font-size:10px;font-weight:800;color:#fff;text-shadow:0 0 3px #000}
 #stat{display:none}
-#tl button,#rs,#sb,#hb,#dxb{position:absolute;position:relative;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:16px;color:#fff;overflow:hidden;
+#tl button,#rs,#sb,#hb,#dxb,#wlb{position:absolute;position:relative;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:16px;color:#fff;overflow:hidden;
  background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.06));
  -webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
  border:1px solid rgba(255,255,255,.3);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 1px rgba(255,255,255,.1),0 8px 22px rgba(0,0,0,.4);
  transition:transform .15s ease,background .2s ease}
-#rs,#sb,#hb,#dxb{position:absolute;right:12px}
+#rs,#sb,#hb,#dxb,#wlb{position:absolute;right:12px}
 #rs{top:calc(12px + env(safe-area-inset-top,0px))}
 #sb{top:calc(64px + env(safe-area-inset-top,0px))}
-#tl button::before,#rs::before,#sb::before,#hb::before,#dxb::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 70% at 25% 0%,rgba(255,255,255,.38),transparent 55%);pointer-events:none}
-#tl button:active:not(:disabled),#rs:active,#sb:active,#hb:active,#dxb:active{transform:scale(.93)}
+#tl button::before,#rs::before,#sb::before,#hb::before,#dxb::before,#wlb::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 70% at 25% 0%,rgba(255,255,255,.38),transparent 55%);pointer-events:none}
+#tl button:active:not(:disabled),#rs:active,#sb:active,#hb:active,#dxb:active,#wlb:active{transform:scale(.93)}
 #rs svg,#sb svg{width:26px;height:26px;display:block;position:relative;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 #tl svg{position:relative}
 #inc{z-index:1}
@@ -93,7 +83,7 @@ body.fever{box-shadow:inset 0 0 90px rgba(255,190,50,.35)}
 #sy .it button:disabled{opacity:.55}
 
 :root{--gl:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06));--gb:rgba(255,255,255,.26);--gs:inset 0 1px 0 rgba(255,255,255,.5),0 6px 18px rgba(0,0,0,.35)}
-#tl svg,#rs svg,#sb svg,#hb svg,#dxb svg{width:26px;height:26px;display:block;position:relative;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+#tl svg,#rs svg,#sb svg,#hb svg,#dxb svg,#wlb svg{width:26px;height:26px;display:block;position:relative;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
 #inv button,#up button,#sy button,#sp button,#cd button{background:var(--gl)!important;color:#fff!important;border:1px solid var(--gb)!important;border-radius:12px!important;padding:7px 12px;font-size:12.5px;font-family:inherit;box-shadow:var(--gs);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer}
 #inv button:disabled,#up button:disabled,#sy button:disabled,#sp button:disabled,#cd button:disabled{opacity:.4;cursor:default}
 #inv button.dl,#cdy{background:linear-gradient(145deg,rgba(248,113,113,.42),rgba(248,113,113,.12))!important;border-color:rgba(248,113,113,.65)!important;color:#ffd6d6!important}
@@ -116,19 +106,56 @@ body.fever{box-shadow:inset 0 0 90px rgba(255,190,50,.35)}
 .dr{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13px}
 .dr i{display:block;width:16px;height:16px;border-radius:4px;flex:none}
 .dr .rg{margin-left:auto;color:rgba(255,255,255,.55);font-size:12px}
+#wlb{top:calc(220px + env(safe-area-inset-top,0px))}
+#wg{display:none;position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;justify-content:space-between;align-items:center;gap:10px;z-index:30;padding:8px 10px;border-radius:16px;background:var(--gl);border:1px solid var(--gb);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:13px;color:#fff}
+body.wall #wg{display:flex}
+#wg button{background:var(--gl);color:#fff;border:1px solid var(--gb);border-radius:12px;padding:7px 12px;font-size:12.5px;font-family:inherit;cursor:pointer}
+body.wall #top,body.wall #bot,body.wall #tl,body.wall #rs,body.wall #sb,body.wall #hb,body.wall #dxb,body.wall #wlb,body.wall #inv,body.wall #up,body.wall #sy,body.wall #hp,body.wall #dx{display:none!important}
+#soul{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;display:flex;align-items:center;gap:6px;padding:7px 12px 7px 9px;border-radius:14px;background:var(--gl);border:1px solid var(--gb);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--gs);font-size:14px;color:#fff;z-index:5}
+#soul svg{width:20px;height:20px;filter:drop-shadow(0 0 4px rgba(150,210,255,.7))}
+#dock{display:flex;align-items:center;justify-content:center;gap:12px}
+#dock .cl{display:grid;grid-template-columns:repeat(2,40px);gap:6px}
+#dock .cl button{background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.3);color:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 1px rgba(255,255,255,.1),0 8px 22px rgba(0,0,0,.4);cursor:pointer;transition:transform .15s ease}
+#dock .cl button::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 70% at 25% 0%,rgba(255,255,255,.38),transparent 55%);pointer-events:none}
+#dock .cl button:active:not(:disabled){transform:scale(.93)}
+#dock .cl button:disabled{opacity:.45}
+#dock .cl button{position:relative!important;top:auto!important;right:auto!important;left:auto!important;width:40px!important;height:40px!important;border-radius:13px}
+#dock .cl svg{width:22px!important;height:22px!important}
+#btn{width:84px;height:84px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:26px;font-size:12px;font-weight:800;letter-spacing:0}
+#btn svg{width:44px;height:44px;position:relative;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+#btl{position:relative}
+#inv,#up,#sy{left:12px!important;right:12px!important;top:calc(64px + env(safe-area-inset-top,0px))!important;width:auto!important;max-height:calc(100% - 360px)!important}
+#hp,#dx{bottom:270px!important}
+#soul{height:36px;padding:0 12px 0 9px;box-sizing:border-box}
+#soulc{display:flex;align-items:center;height:100%;line-height:1;font-size:14px;transform:translateY(-1px)}
+#btn{width:104px!important;height:104px!important;background:none!important;border:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;overflow:visible!important;padding:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;filter:none;transition:transform .15s ease}
+#btn::before{display:none!important}
+#btn .dm{position:absolute;inset:0;width:100%;height:100%;filter:none}
+#btn .hm{position:relative;width:40px;height:40px;margin-top:-6px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+#btl{position:relative;margin-top:1px;font-size:11px;font-weight:800;letter-spacing:-.3px;text-shadow:0 1px 3px rgba(0,0,0,.5);color:#fff}
+#btn:active:not(:disabled){transform:scale(.94)}
+.tw{animation:tw 1.8s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+#soul .pop{position:absolute;left:calc(100% + 8px);top:50%;color:#6fb6ff;font-weight:800;font-size:16px;text-shadow:0 0 8px rgba(80,160,255,.8);animation:pp 1.4s ease-out forwards;pointer-events:none;white-space:nowrap}
+@keyframes pp{0%{opacity:0;transform:translate(0,-30%)}15%{opacity:1;transform:translate(0,-50%)}80%{opacity:1;transform:translate(0,-60%)}100%{opacity:0;transform:translate(0,-120%)}}
+#btn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+#bv{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;box-shadow:inset 0 0 90px 10px rgba(60,150,255,.55),inset 0 0 220px rgba(40,110,255,.35)}
+#bv.f{box-shadow:inset 0 0 110px 22px rgba(40,140,255,.8),inset 0 0 260px rgba(20,90,255,.55)}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="top"><div id="lv">+0</div><div id="nm"></div><div id="stat"></div><div id="fv"><div id="dm"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="ft"></div></div></div>
-<div id="tl"><button id="stb" title="검 생성" aria-label="검 생성"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M15 2.5 L18.6 17.5 H11.4 Z"/><rect x="7.5" y="17.5" width="15" height="3.2" rx="1.5"/><rect x="13.3" y="20.7" width="3.4" height="6" rx="1" opacity=".75"/><rect x="11.8" y="26.2" width="6.4" height="2.8" rx="1.4"/><path d="M26 3.5 V10 M22.8 6.75 H29.2" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button><button id="inb" title="인벤토리" aria-label="인벤토리"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M12 9 V7 Q12 4 16 4 Q20 4 20 7 V9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M9.5 8.5 H22.5 Q25 8.5 25 11 V25 Q25 28.5 21.5 28.5 H10.5 Q7 28.5 7 25 V11 Q7 8.5 9.5 8.5 Z"/><path d="M7 14 Q16 20 25 14" stroke="#000" stroke-opacity=".28" stroke-width="1.6" fill="none"/><rect x="11" y="20.5" width="10" height="6" rx="2" fill="#000" fill-opacity=".25"/><rect x="14.4" y="15.4" width="3.2" height="3.2" rx=".9" fill="#000" fill-opacity=".25"/></svg><span id="inc">1</span></button><button id="upb" title="업그레이드" aria-label="업그레이드"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M16 3 L26 14 H20 V22 H12 V14 H6 Z"/><rect x="10" y="25" width="12" height="2.8" rx="1.4" opacity=".85"/></svg></button><button id="syb" title="합성" aria-label="합성"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M5 5 L9 4 L27 22 L24 25 Z"/><path d="M27 5 L23 4 L5 22 L8 25 Z"/><path d="M4 24 L8 28 M28 24 L24 28" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg></button></div>
+<div id="soul" title="검의 영혼"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 C16 7 19 10 19 14.5 A7 7 0 0 1 5 14.5 C5 10 8 7 12 2 Z" fill="#bfe6ff"/><path d="M12 9 C14 12 15 13 15 15 A3 3 0 0 1 9 15 C9 13 10 12 12 9 Z" fill="#fff" opacity=".85"/></svg><b id="soulc">0</b></div>
+<div id="bv"></div>
+<div id="top"><div id="lv">+0</div><div id="nm"></div><div id="stat"></div></div>
+
 <div id="up"><div class="hd"><b>업그레이드</b><button id="upc">닫기</button></div><div id="upl"></div></div>
 <div id="cd"><div class="card"><div id="cdm"></div><div class="row"><button id="cdn">취소</button><button id="cdy">삭제</button></div></div></div>
 <div id="sy"><div class="hd"><b>합성</b><button id="syc">닫기</button></div><div class="em">20강 검에 15강 이상 검을 합쳐 21강 검을 만들어요</div><div id="syl"></div></div>
 <div id="hp"><div class="hd"><b>도움말</b><button id="hpc">닫기</button></div><div id="hpl"></div></div>
 <div id="dx"><div class="hd"><b>도감 <span id="dxc"></span></b><button id="dxx">닫기</button></div><div id="dxl"></div></div>
 <div id="inv"><div class="hd"><b>인벤토리 <span id="ivc"></span></b><button id="ic">닫기</button></div><div id="invl"></div></div>
-<button id="rs" title="초기화" aria-label="초기화"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M26 16 A10 10 0 1 1 22.5 8.4"/><path d="M24 3.5 V9.8 H17.7"/></svg></button><button id="sb" title="설정" aria-label="설정"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M24.89 13.62 L28.25 14.06 L28.25 17.94 L24.89 18.38 L23.97 20.60 L26.03 23.29 L23.29 26.03 L20.60 23.97 L18.38 24.89 L17.94 28.25 L14.06 28.25 L13.62 24.89 L11.40 23.97 L8.71 26.03 L5.97 23.29 L8.03 20.60 L7.11 18.38 L3.75 17.94 L3.75 14.06 L7.11 13.62 L8.03 11.40 L5.97 8.71 L8.71 5.97 L11.40 8.03 L13.62 7.11 L14.06 3.75 L17.94 3.75 L18.38 7.11 L20.60 8.03 L23.29 5.97 L26.03 8.71 L23.97 11.40 Z M20.2 16 A4.2 4.2 0 1 0 11.8 16 A4.2 4.2 0 1 0 20.2 16 Z" fill-rule="evenodd"/></svg></button><button id="hb" title="도움말" aria-label="도움말"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M11 12 Q11 6.5 16 6.5 Q21 6.5 21 11.2 Q21 14.4 17.6 16.4 Q16 17.4 16 20" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="25.6" r="2"/></svg></button><button id="dxb" title="도감" aria-label="도감"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M3 7 Q9.5 4.5 15 8 V27 Q9.5 23.5 3 26 Z"/><path d="M29 7 Q22.5 4.5 17 8 V27 Q22.5 23.5 29 26 Z"/><path d="M6.5 11 Q10 10 12 11.4 M6.5 15 Q10 14 12 15.4 M20 11.4 Q22 10 25.5 11 M20 15.4 Q22 14 25.5 15" stroke="#000" stroke-opacity=".3" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></button>
+
 <div id="sp"><div class="card">
  <div class="hd"><b>설정</b><button id="sc">닫기</button></div>
  <label>효과음 크기 <b id="vv">60</b></label>
@@ -136,25 +163,25 @@ body.fever{box-shadow:inset 0 0 90px rgba(255,190,50,.35)}
  <button id="vt">효과음 들어보기</button>
  <div class="sec"><label>코드 입력</label><div class="row"><input type="text" id="ci" placeholder="코드" autocomplete="off"><button id="cb" style="flex:0 0 auto">확인</button></div><div id="cm" class="em"></div></div>
  <div id="ad" class="sec" style="display:none"><b>관리자</b>
-  <label>계열</label><select id="al"><option value="0">A 계열</option><option value="1">B 계열</option><option value="2">C 계열</option><option value="20">21강 종류 1</option><option value="21">21강 종류 2</option><option value="22">21강 종류 3</option><option value="23">21강 종류 4</option><option value="24">21강 종류 5</option></select>
-  <label>강화 단계 <b id="av">0</b>강</label><input type="range" id="ar" min="0" max="21" value="0">
+  <label>계열</label><select id="al"><option value="0">A 계열</option><option value="1">B 계열</option><option value="2">C 계열</option><option value="20">21강 종류 1</option><option value="21">21강 종류 2</option><option value="22">21강 종류 3</option><option value="23">21강 종류 4</option><option value="24">21강 종류 5</option><option value="25">21강 종류 6</option></select>
+  <label>강화 단계 <b id="av">0</b>강</label><input type="range" id="ar" min="0" max="22" value="0">
   <div id="an" class="em"></div>
-  <div class="row"><button id="as">현재 검으로 설정</button><button id="aa">인벤토리에 추가</button></div></div>
+  <div class="row"><button id="as">현재 검으로 설정</button><button id="aa">인벤토리에 추가</button><button id="asl">영혼 +100</button></div></div>
 </div></div>
 <div id="msg"></div><div id="fl"></div>
 <div id="bot">
  <div class="rt">
-  <div class="lg"><span id="tx">0강 → 1강</span><span style="color:var(--mut)">드래그로 검 회전</span></div>
+  <div class="lg"><span id="tx">0강 → 1강</span><span id="sk" style="color:var(--mut)">드래그로 검 회전</span></div>
   <div class="bar"><i id="b1" style="background:var(--ok)"></i><i id="b2" style="background:var(--keep)"></i><i id="b3" style="background:var(--bad)"></i></div>
   <div class="lg"><span style="color:var(--ok)" id="p1"></span><span style="color:var(--keep)" id="p2"></span><span style="color:var(--bad)" id="p3"></span></div>
  </div>
  <div id="log" class="rt"></div>
- <button id="btn">강화하기</button>
+ <div id="dock"><div class="cl"><button id="stb" title="검 생성" aria-label="검 생성"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M15 2.5 L18.6 17.5 H11.4 Z"/><rect x="7.5" y="17.5" width="15" height="3.2" rx="1.5"/><rect x="13.3" y="20.7" width="3.4" height="6" rx="1" opacity=".75"/><rect x="11.8" y="26.2" width="6.4" height="2.8" rx="1.4"/><path d="M26 3.5 V10 M22.8 6.75 H29.2" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button><button id="inb" title="인벤토리" aria-label="인벤토리"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M12 9 V7 Q12 4 16 4 Q20 4 20 7 V9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M9.5 8.5 H22.5 Q25 8.5 25 11 V25 Q25 28.5 21.5 28.5 H10.5 Q7 28.5 7 25 V11 Q7 8.5 9.5 8.5 Z"/><path d="M7 14 Q16 20 25 14" stroke="#000" stroke-opacity=".28" stroke-width="1.6" fill="none"/><rect x="11" y="20.5" width="10" height="6" rx="2" fill="#000" fill-opacity=".25"/><rect x="14.4" y="15.4" width="3.2" height="3.2" rx=".9" fill="#000" fill-opacity=".25"/></svg><span id="inc">1</span></button><button id="upb" title="업그레이드" aria-label="업그레이드"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M16 3 L26 14 H20 V22 H12 V14 H6 Z"/><rect x="10" y="25" width="12" height="2.8" rx="1.4" opacity=".85"/></svg></button><button id="syb" title="합성" aria-label="합성"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M5 5 L9 4 L27 22 L24 25 Z"/><path d="M27 5 L23 4 L5 22 L8 25 Z"/><path d="M4 24 L8 28 M28 24 L24 28" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg></button></div><button id="btn" aria-label="강화하기"><svg class="dm" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="dmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".92"/><stop offset="1" stop-color="#e9a23a" stop-opacity=".55"/></linearGradient><clipPath id="lqc"><path id="lqclip" d=""/></clipPath><clipPath id="dmc"><polygon points="50,3 97,50 50,97 3,50"/></clipPath><linearGradient id="lq1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ff" stop-opacity=".78"/><stop offset="1" stop-color="#2f7bff" stop-opacity=".62"/></linearGradient><linearGradient id="lq2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb0ff"/><stop offset="1" stop-color="#0a4dff"/></linearGradient><linearGradient id="dmr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4d4d"/><stop offset=".2" stop-color="#ffa94d"/><stop offset=".4" stop-color="#ffe94d"/><stop offset=".6" stop-color="#4dff88"/><stop offset=".8" stop-color="#4dc3ff"/><stop offset="1" stop-color="#9b6bff"/></linearGradient></defs><polygon id="dmf" points="50,3 97,50 50,97 3,50" fill="url(#dmg)"/><g clip-path="url(#dmc)"><path id="liq" d="" fill="url(#lq1)"/><path id="strm" d="" fill="#8fd0ff" opacity=".85"/></g><polygon points="50,3 97,50 50,97 3,50" fill="none" stroke="#ffe7a0" stroke-width="1.6" stroke-linejoin="round"/><polygon id="lqb" points="50,3 97,50 50,97 3,50" fill="none" stroke="#5db8ff" stroke-width="2.6" stroke-linejoin="round" clip-path="url(#lqc)"/><polygon points="50,12 88,50 50,88 12,50" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/><path d="M26.5 26.5 L50 50 L73.5 26.5 M26.5 73.5 L50 50 L73.5 73.5" stroke="#fff" stroke-opacity=".16" stroke-width="1" fill="none"/></svg><svg class="hm" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(40 24 24)"><rect x="21.5" y="16" width="5" height="28" rx="2.2" fill="#fff"/><rect x="21.5" y="34" width="5" height="1.6" fill="#000" opacity=".25"/><rect x="9" y="5" width="23" height="13" rx="1.8" fill="#fff"/><rect x="5" y="4" width="6" height="15" rx="1.5" fill="#fff"/><path d="M32 7 L43 12 L32 17 Z" fill="#fff"/><path d="M11 5 V18" stroke="#000" stroke-opacity=".25" stroke-width="1.2"/></g></svg><span id="btl">강화하기</span></button><div class="cl"><button id="dxb" title="도감" aria-label="도감"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M3 7 Q9.5 4.5 15 8 V27 Q9.5 23.5 3 26 Z"/><path d="M29 7 Q22.5 4.5 17 8 V27 Q22.5 23.5 29 26 Z"/><path d="M6.5 11 Q10 10 12 11.4 M6.5 15 Q10 14 12 15.4 M20 11.4 Q22 10 25.5 11 M20 15.4 Q22 14 25.5 15" stroke="#000" stroke-opacity=".3" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></button><button id="hb" title="도움말" aria-label="도움말"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M11 12 Q11 6.5 16 6.5 Q21 6.5 21 11.2 Q21 14.4 17.6 16.4 Q16 17.4 16 20" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="25.6" r="2"/></svg></button><button id="sb" title="설정" aria-label="설정"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#fff"><path d="M24.89 13.62 L28.25 14.06 L28.25 17.94 L24.89 18.38 L23.97 20.60 L26.03 23.29 L23.29 26.03 L20.60 23.97 L18.38 24.89 L17.94 28.25 L14.06 28.25 L13.62 24.89 L11.40 23.97 L8.71 26.03 L5.97 23.29 L8.03 20.60 L7.11 18.38 L3.75 17.94 L3.75 14.06 L7.11 13.62 L8.03 11.40 L5.97 8.71 L8.71 5.97 L11.40 8.03 L13.62 7.11 L14.06 3.75 L17.94 3.75 L18.38 7.11 L20.60 8.03 L23.29 5.97 L26.03 8.71 L23.97 11.40 Z M20.2 16 A4.2 4.2 0 1 0 11.8 16 A4.2 4.2 0 1 0 20.2 16 Z" fill-rule="evenodd"/></svg></button><button id="rs" title="초기화" aria-label="초기화"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M26 16 A10 10 0 1 1 22.5 8.4"/><path d="M24 3.5 V9.8 H17.7"/></svg></button></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // 강화표: [성공, 유지, 파괴]
-const R=[[100,0,0],[90,10,0],[80,20,0],[70,28,2],[60,35,5],[50,42,8],[45,45,10],[40,50,10],[35,55,10],[30,60,10],[25,65,10],[22,68,10],[20,70,10],[18,72,10],[15,75,10],[12,78,10],[10,80,10],[8,82,10],[6,82,12],[6,79,15]];
+const R=[[100,0,0],[90,10,0],[80,20,0],[70,28,2],[60,35,5],[50,42,8],[45,45,10],[40,50,10],[35,55,10],[30,60,10],[25,65,10],[22,68,10],[20,70,10],[18,72,10],[15,75,10],[12,78,10],[10,80,10],[9,79,12],[6,82,12],[6,79,15]];
 const TIERS=[
  {n:0,k:'iron',name:'녹슨 검',c1:0x8d9197,c2:0xa7abb1,m:.7,r:.6,metal:0x4a3a2c,trim:0x6a5a48,glow:null,inlay:null,wm:1,rust:1,grip:0x2b1a12},
  {n:1,k:'iron',name:'견습생의 철검',c1:0x7b7f86,c2:0xaab0b8,m:.85,r:.4,metal:0x5a4a3a,trim:0x7a6a58,glow:null,inlay:null,wm:1,grip:0x2b1a12},
@@ -200,9 +227,11 @@ const V21=[
  t(21,'wingq','용사의 성검',0xc9d3de,0xf8fbff,0x2a4fb0,0xe0b04a,0x6fc8ff,{wm:1.2,lm:1.15,tp:.2,emis:.3,emb:0xe0b04a,z:3,grip:0x2e5ad0}),
  t(21,'katana','백야 장도',0xdde3ea,0xffffff,0x15151a,0x888e99,0xbfe0ff,{wm:.5,lm:1.3,tp:.1,tl:.1,bend:.1,tsr:.26,emis:.18,inlay:null,z:2,grip:0x0e0e10}),
  t(21,'guard','철벽의 거검',0x6a727c,0xa8b0ba,0x2c3036,0x8a919c,0xff8a3a,{wm:2,lm:.9,tp:0,tl:.06,slot:1,bw:1,emis:.2,inlay:null,z:1,grip:0x1a1a1e}),
- t(21,'royal','왕의 약속검',0xd7dce6,0xffffff,0xd9ac3a,0xfff0b0,0xffe070,{wm:1.15,lm:1.3,tp:.16,emis:.3,emb:0x2a56d6,z:3,grip:0x1c3f9e})];
+ t(21,'royal','왕의 약속검',0xd7dce6,0xffffff,0xd9ac3a,0xfff0b0,0xffe070,{wm:1.15,lm:1.3,tp:.16,emis:.3,emb:0x2a56d6,z:3,grip:0x1c3f9e}),
+ t(21,'hook','염제의 대검',0x1a0500,0xff9a2a,0x050505,0x0d0d0d,0xff5a1a,{wm:1.45,lm:1.25,wave:.045,tp:.12,gs:1.1,c1:0x8a0000,c2:0xff2e12,glow:0xff2010,m:.35,r:.35,emis:.9,el:0xff6a4a,z:5,grip:0x050505})];
+const V22=t(22,'aegis','왕의 맹세검',0x8b939f,0xc4cad4,0xa98a3c,0xd2b25a,0xffe9a8,{wm:1.3,lm:.95,gl:1,tp:.06,tl:.22,step:.3,sp:.14,m:1,r:.28,emis:.12,fl:.42,fl2:.78,flc:0xc9a64a,ec:0xdfe5ee,inlay:0x2c3442,ibw:.27,ibm:1,tg:[[.15,.24,1],[.84,.16,1]],z:3,grip:0x16358a});
 const LINES=[TIERS,LB,LC];let line=0;
-const tierOf=(l,ln)=>{ln=ln==null?line:ln;if(l>=21)return V21[(ln>=20?ln-20:0)%5];if(ln>=20)ln=10;const A=ln>=10?(LINES[ln-10]||TIERS):(l<=5?TIERS:(LINES[ln]||TIERS));let x=A[0];for(const y of A)if(l>=y.n)x=y;return x};
+const tierOf=(l,ln)=>{ln=ln==null?line:ln;if(l>=22)return V22;if(l>=21)return V21[(ln>=20?ln-20:0)%V21.length];if(ln>=20)ln=10;const A=ln>=10?(LINES[ln-10]||TIERS):(l<=5?TIERS:(LINES[ln]||TIERS));let x=A[0];for(const y of A)if(l>=y.n)x=y;return x};
 
 const cv=document.getElementById('c');
 const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
@@ -263,9 +292,9 @@ function plate(g,pts,W,off,M,TR,lc,kx,ky,zo){zo=zo||0;
  for(let i=R.length-1;i>=0;i--)sh.lineTo(-R[i][0],R[i][1]);sh.closePath();
  const mk2=(k,d,m,z)=>{const geo=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:1});
   geo.translate(0,0,-d/2+z);const me=new THREE.Mesh(geo,m);me.scale.set(k,k,1);g.add(me);return [me,geo]};
- mk2(1.1,.05,TR,-.03+zo);const f=mk2(1,.08,M,zo);
+ mk2(1.1,GD*.6,TR,-GD*.4+zo);const f=mk2(1,GD,M,zo);
  f[0].add(new THREE.LineSegments(new THREE.EdgesGeometry(f[1],30),new THREE.LineBasicMaterial({color:lc,transparent:true,opacity:.85})))}
-let BASE=.9,GI=0,bursts=[];
+let BASE=.9,GI=0,GD=.08,bursts=[];
 function successFx(){
  const n=70,pr=new Float32Array(n*3),vel=[];
  for(let i=0;i<n;i++){const a=Math.random()*6.28,sp=1+Math.random()*2.2;vel.push([Math.cos(a)*sp,Math.sin(a)*sp*.8+.6,(Math.random()-.5)*1.5])}
@@ -311,10 +340,10 @@ function z21(T,g,L,W,ofs){
  halo.position.set(0,BASE+.3,-2.2);scene.add(halo);
  const pool=new THREE.Mesh(new THREE.PlaneGeometry(4.2,4.2),new THREE.MeshBasicMaterial({map:glowTex(),color:col,transparent:true,opacity:.45,blending:AD,depthWrite:false}));
  pool.rotation.x=-Math.PI/2;pool.position.set(0,BASE-2.55,0);scene.add(pool);
- const n=T.z==2?150:T.z==0?100:110,pr=new Float32Array(n*3),ph=[],vx=[],vz=[];
+ const n=T.z==2?150:T.z==0?100:T.z==5?180:110,pr=new Float32Array(n*3),ph=[],vx=[],vz=[];
  for(let i=0;i<n;i++){ph.push(Math.random());vx.push(Math.random());vz.push(Math.random())}
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pr,3));
- const pm=new THREE.Points(geo,new THREE.PointsMaterial({color:col,size:T.z==2?.075:.06,transparent:true,opacity:.9,blending:AD,depthWrite:false}));scene.add(pm);
+ const pm=new THREE.Points(geo,new THREE.PointsMaterial({color:col,size:T.z==2?.075:T.z==5?.08:.06,transparent:true,opacity:.9,blending:AD,depthWrite:false}));scene.add(pm);
  const pil=new THREE.Mesh(new THREE.PlaneGeometry(2.2,7.5),new THREE.MeshBasicMaterial({map:pillarTex(),color:col,transparent:true,opacity:.3,blending:AD,depthWrite:false,side:THREE.DoubleSide}));pil.position.set(0,BASE+.4,-1.6);scene.add(pil);
  const fm=new THREE.Mesh(new THREE.CircleGeometry(1.6,48),new THREE.MeshBasicMaterial({map:circleTex(),color:col,transparent:true,opacity:.8,blending:AD,depthWrite:false,side:THREE.DoubleSide}));fm.rotation.x=-Math.PI/2;fm.position.set(0,BASE-2.55,0);scene.add(fm);ring.visible=false;
  zfx={halo,pool,pm,pil,fm,col,z:T.z,n,ph,vx,vz};
@@ -322,7 +351,7 @@ function z21(T,g,L,W,ofs){
 function buildSword(l){
  if(sword){pivot.remove(sword);sword.traverse(o=>{o.geometry&&o.geometry.dispose()})}
  zClear();if(pts){pivot.remove(pts);pts=null}
- tier=tierOf(l);mark(tier.name);const T=tier,i0=TIERS.indexOf(T),g=new THREE.Group(),S=[-1,1];
+ tier=tierOf(l);if(l>=10)mark(tier.name);const T=tier,i0=TIERS.indexOf(T),g=new THREE.Group(),S=[-1,1];
  const L=(2.0+l*.055)*(T.lm||1),W=(.15+l*.004)*T.wm,Th=.03+l*.0008,N=T.jag?44:26;
  const tp=T.tp==null?.22:T.tp,ts=1-(T.tl||.12),wf=u=>u<ts?W*(1-tp*u):W*(1-tp*ts)*(1-u)/(1-ts);
  const tf=u=>u<ts?Th*(1-.4*u):Th*(1-.4*ts)*(1-u)/(1-ts);
@@ -341,21 +370,27 @@ function buildSword(l){
  bg.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));
  if(T.rust){const uv=[];for(let i=0;i<pa.count;i++)uv.push(pa.getX(i)/(2*W)+.5,pa.getY(i)/L);bg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2))}
  g.add(new THREE.Mesh(bg,new THREE.MeshStandardMaterial({vertexColors:true,map:T.rust?rustTex():null,metalness:T.m,roughness:T.r,envMapIntensity:1.2,side:THREE.DoubleSide,flatShading:true,emissive:T.glow||0,emissiveIntensity:T.emis||(T.glow?.12:0),transparent:T.op!=null,opacity:T.op==null?1:T.op,depthWrite:T.op==null})));
- g.add(new THREE.LineSegments(new THREE.EdgesGeometry(bg,25),new THREE.LineBasicMaterial({color:T.el||T.glow||T.edge||0xffffff,transparent:true,opacity:T.edge?.6:(l<3?.25:.9)})));
- if(T.inlay){const s=new THREE.Mesh(new THREE.BoxGeometry(.022,L*.68,Th*1.45),T.glow?BAS(T.inlay):MAT(T.inlay,1,.2));s.position.y=L*.42;g.add(s)}
+ g.add(new THREE.LineSegments(new THREE.EdgesGeometry(bg,25),new THREE.LineBasicMaterial({color:T.ec||T.el||T.glow||T.edge||0xffffff,transparent:true,opacity:T.edge?.6:(l<3?.25:.9)})));
+ if(T.inlay){const s=new THREE.Mesh(new THREE.BoxGeometry(T.ibw||.022,L*.68,Th*1.45),(T.glow&&!T.ibm)?BAS(T.inlay):MAT(T.inlay,T.ibm?.5:1,T.ibm?.45:.2));s.position.y=L*.42;g.add(s)}
 
  let auraM=null;if(T.aura)g.add(auraM=new THREE.Mesh(mk(1.5,3),new THREE.MeshBasicMaterial({color:T.glow,transparent:true,opacity:.2,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide})));
  const fl=T.fl!=null?T.fl:((T.glow&&T.k!='flame')?.5:0);
- if(fl&&!se)[-1,1].forEach(sx=>[-1,1].forEach(sz=>{const P=[];for(let i=3;i<=Math.floor(N*.85);i++){const u=i/N;P.push(new THREE.Vector3(ofs(u)+sx*wAt(u)*fl,u*L,sz*((se?zs(sx*fl*((T.bend||0)<0?-1:1),tf(u)):tf(u)*(1-fl))+.004)))}
-  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(P),new THREE.LineBasicMaterial({color:T.el||T.trim})))}));
+ if(fl&&!se)(T.fl2?[fl,T.fl2]:[fl]).forEach(ff=>[-1,1].forEach(sx=>[-1,1].forEach(sz=>{const P=[];for(let i=3;i<=Math.floor(N*.85);i++){const u=i/N;P.push(new THREE.Vector3(ofs(u)+sx*wAt(u)*ff,u*L,sz*(tf(u)*(1-ff)+.004)))}
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(P),new THREE.LineBasicMaterial({color:T.flc||T.el||T.trim})))})));
+ if(T.tg)T.tg.forEach(q=>{const uu=q[0],hh=q[1],fr=q[2],zf=Math.max(tf(uu),Th*.725)+.008,yy=uu*L,ds=new THREE.Shape();ds.moveTo(0,.5);ds.lineTo(.32,0);ds.lineTo(0,-.5);ds.lineTo(-.32,0);ds.closePath();
+  [1,-1].forEach(sz=>{
+   if(fr){const fm=new THREE.Mesh(new THREE.ExtrudeGeometry(ds,{depth:.012,bevelEnabled:false}),MAT(T.metal,1,.3));fm.scale.set(hh*1.5,hh*1.5,1);fm.position.set(ofs(uu),yy,sz>0?zf-.004:-zf-.008);g.add(fm)}
+   const gm=new THREE.Mesh(new THREE.ExtrudeGeometry(ds,{depth:.014,bevelEnabled:false}),new THREE.MeshStandardMaterial({color:0x22c9d8,emissive:0x22c9d8,emissiveIntensity:.55,metalness:.3,roughness:.2}));gm.scale.set(hh,hh,1);gm.position.set(ofs(uu),yy,sz>0?zf+.002:-zf-.016);g.add(gm)})});
  if(T.emb){const es=new THREE.Shape();es.moveTo(0,.12);es.lineTo(.08,-.08);es.lineTo(-.08,-.08);es.closePath();
   [1,-1].forEach(sz=>{const m=new THREE.Mesh(new THREE.ExtrudeGeometry(es,{depth:.012,bevelEnabled:false}),MAT(T.emb,1,.2));m.position.set(0,.26,sz>0?tf(.08)*.9:-tf(.08)*.9-.012);g.add(m)})}
  if(T.slot)[1,-1].forEach(sz=>{const b=new THREE.Mesh(new THREE.BoxGeometry(W*.5,.4,.02),MAT(0x1a1d22,.6,.5));b.position.set(0,L*.2+.2,sz*tf(.15)*.85);g.add(b)});
+ if(T.bg2)[.3,.56].forEach(yy=>[1,-1].forEach(sz=>{const m=new THREE.Mesh(new THREE.OctahedronGeometry(.07),new THREE.MeshStandardMaterial({color:T.bg2,emissive:T.bg2,emissiveIntensity:.9,metalness:.2,roughness:.15}));m.scale.set(.8,1.5,.55);m.position.set(0,yy,sz*(tf(yy/L)+.02));g.add(m)}));
  let swpM=null;if(false){swpM=new THREE.Mesh(mk(1.22,1.8),new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));const sg=swpM.geometry;sg.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(sg.attributes.position.count*3),3));g.add(swpM)}
  if(fl&&se)[.3,.85].forEach(r=>[-1,1].forEach(sz=>{const P=[],sg=(T.bend||0)<0?-1:1,wb=wAt(0);
   for(let i=3;i<=Math.floor(N*.85);i++){const u=i/N,w=wAt(u),sx=sg*(wb-.2*(wb-w)),t=tf(u)*1.25;P.push(new THREE.Vector3(sx-sg*2*w*(1-r)+ofs(u),u*L,sz*((r<.68?t*r/.68:t)+.004)))}
   g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(P),new THREE.LineBasicMaterial({color:T.el||T.trim})))}));
  // 가드
+ GD=Math.max(.08,tf(0)*(se?1.25:1)*2+.03);
  const K=T.k,M=MAT(T.metal,1,.3),TR=MAT(T.trim,1,.2),lc=T.glow||T.trim,gw=.5+l*.015;M.side=THREE.DoubleSide;TR.side=THREE.DoubleSide;
  const bar=(w,th)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,.09,th||.16),M);b.position.y=-.04;g.add(b)};
  const collar=()=>{const c=new THREE.Mesh(new THREE.BoxGeometry(2*W+.05,.11,2*Th+.05),TR);c.position.y=.05;g.add(c)};
@@ -383,6 +418,23 @@ function buildSword(l){
  else if(K=='double'){bar(.8);S.forEach(s=>{const b2=new THREE.Mesh(new THREE.BoxGeometry(.3,.06,.12),TR);b2.position.set(s*.35,.1,0);g.add(b2);const v=new THREE.Mesh(new THREE.BoxGeometry(.05,.2,.1),M);v.position.set(s*.42,.03,0);g.add(v)})}
  else if(K=='rondel'){const d1=disc(.3,.04,-.045,TR);d1.scale.z=.8;const d2=disc(.17,.05,-.01,M);d2.scale.z=.8}
  else if(K=='tachi'){[[.42,.05,TR,0],[.3,.07,M,0],[.18,.09,TR,0]].forEach(q=>{const o8=new THREE.Mesh(new THREE.CylinderGeometry(q[0],q[0],q[1],8),q[2]);o8.position.y=-.045;o8.scale.z=.75;g.add(o8)})}
+ else if(K=='aegis'){
+  const ex=(sh,d,mt,x,y,z,rz,sxx)=>{const geo=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:.006,bevelSize:.006,bevelSegments:1});geo.translate(0,0,-d/2);
+   const m=new THREE.Mesh(geo,mt);m.position.set(x,y,z);m.rotation.z=rz||0;if(sxx)m.scale.set(sxx,Math.abs(sxx),1);g.add(m);
+   m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),new THREE.LineBasicMaterial({color:0x4a3a12,transparent:true,opacity:.55})));return m};
+  const poly=(pts)=>{const sh=new THREE.Shape();pts.forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));sh.closePath();return sh};
+  const fth=(len,wid)=>{const f=new THREE.Shape();f.moveTo(0,0);f.bezierCurveTo(wid*.7,len*.15,wid*.6,len*.6,0,len);f.bezierCurveTo(-wid*.6,len*.6,-wid*.7,len*.15,0,0);return f};
+  const cw=W+.08,nav=MAT(0x1b2a74,.5,.4);
+  ex(poly([[-cw-.08,0],[-cw,-.12],[cw,-.12],[cw+.08,0],[cw,.15],[-cw,.15]]),GD+.02,M,0,0,0);
+  ex(poly([[-cw-.03,0],[-cw+.03,-.08],[cw-.03,-.08],[cw+.03,0],[cw-.03,.11],[-cw+.03,.11]]),GD+.05,nav,0,.015,0);
+  const ric=poly([[-W*1.12,.14],[-W*1.12,.22],[-W*.92,.32],[W*.92,.32],[W*1.12,.22],[W*1.12,.14]]);
+  ex(ric,GD+.02,TR,0,0,0);
+  [[28,.7,.12],[46,.72,.12],[62,.66,.11],[78,.56,.11],[92,.46,.1]].forEach((a,i)=>{
+   S.forEach(sx=>{const th=a[0]*Math.PI/180,rz=sx>0?th-Math.PI/2:Math.PI/2-th;ex(fth(a[1],a[2]),.06,i%2?M:TR,sx*cw*.7,.01,(i%2)*.012,rz)})});
+  [[40,.52,.12],[60,.5,.11],[80,.4,.1]].forEach((a,i)=>{
+   S.forEach(sx=>{const th=a[0]*Math.PI/180,rz=sx>0?th-Math.PI/2:Math.PI/2-th;ex(fth(a[1],a[2]),.05,i%2?TR:M,sx*cw*.62,-.03,-.05,rz)})});
+  const eg=poly([[-.12,-.1],[.12,-.1],[.14,.02],[.12,.12],[.08,.2],[.02,.26],[0,.34],[-.05,.38],[-.07,.31],[-.05,.26],[-.1,.2],[-.13,.12],[-.14,.02]]);
+  ex(eg,.05,TR,0,.13,GD/2+.06,0,1.6);ex(eg,.05,TR,0,.13,-GD/2-.06,0,-1.6)}
  else if(K=='crystal'){const h=W*1.6;plate(g,[[.01,-.24],[.1,-.12],[h*.45,-.09],[h*.9,-.08],[h*1.05,.14],[h*.85,.06],[h*.8,.26],[h*.68,.1],[h*.62,.34],[h*.5,.12],[h*.42,.42],[h*.3,.14],[h*.2,.2],[h*.12,.14],[.01,.46]],W,0,M,TR,lc,1,1);
   const dm=new THREE.Shape();dm.moveTo(0,.14);dm.lineTo(.07,0);dm.lineTo(0,-.14);dm.lineTo(-.07,0);dm.closePath();
   [[.032],[-.052]].forEach(q=>{const d=new THREE.Mesh(new THREE.ExtrudeGeometry(dm,{depth:.02,bevelEnabled:false}),BAS(T.glow));d.position.set(0,.78,q[0]);g.add(d)})}
@@ -393,11 +445,14 @@ function buildSword(l){
   for(let k=0;k<4;k++){const sc=1-k*.2;S.forEach(s=>wing(g,.95*sc,.85*sc,6,k%2?TR:M,.09,-.02+k*.07,-k*.025,k*.13,s,1,lc))}
   finUp(.9,.25,4,TR);
   const h=new THREE.Mesh(new THREE.TorusGeometry(.6,.012,8,64),BAS(lc));h.position.set(0,.5,-.1);g.add(h)}
+ if(T.wg)[1,-1].forEach(sz=>{const gm2=new THREE.Mesh(new THREE.OctahedronGeometry(.12),new THREE.MeshStandardMaterial({color:T.wg,emissive:T.wg,emissiveIntensity:1.2,metalness:.2,roughness:.15}));gm2.scale.set(.85,1.35,.5);gm2.position.set(0,-.02,sz*(GD/2+.025));g.add(gm2);
+  const hl=new THREE.Mesh(new THREE.PlaneGeometry(.5,.5),new THREE.MeshBasicMaterial({map:glowTex(),color:T.wg,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));hl.position.set(0,-.02,sz*(GD/2+.07));g.add(hl)});
  // 손잡이
  const hm=MAT(T.grip,.1,.8),ym=(K=='iron'||K=='guard'||K=='viking')?M:TR;
- const hd=new THREE.Mesh(new THREE.CylinderGeometry(.04,.045,.6,14),hm);hd.position.y=-.39;g.add(hd);
- for(let k=0;k<8;k++){const r=new THREE.Mesh(new THREE.TorusGeometry(.046,.007,8,16),ym);r.rotation.x=Math.PI/2;if(K=='crystal'){const tg=new THREE.Group();tg.add(r);tg.rotation.z=.4;tg.position.y=-.14-k*.07;g.add(tg)}else{r.position.y=-.14-k*.07;g.add(r)}}
- const py=-.73;
+ const GL=T.gl||.6;
+ const hd=new THREE.Mesh(new THREE.CylinderGeometry(.04,.045,GL,14),hm);hd.position.y=-.09-GL/2;g.add(hd);
+ for(let k=0;k<Math.round(GL/.075);k++){const r=new THREE.Mesh(new THREE.TorusGeometry(.046,.007,8,16),ym);r.rotation.x=Math.PI/2;if(K=='crystal'||K=='aegis'){const tg=new THREE.Group();tg.add(r);tg.rotation.z=.4;tg.position.y=-.14-k*.07;g.add(tg)}else{r.position.y=-.14-k*.07;g.add(r)}}
+ const py=-.13-GL;
  if(K=='iron'||K=='guard')disc(.075,.05,py,M);
  else if(K=='viking'){disc(.1,.07,py,TR);disc(.06,.06,py-.06,TR)}
  else if(K=='saber')spike(g,0,py+.03,0,-1,.06,.2,TR);
@@ -413,6 +468,7 @@ function buildSword(l){
  else if(K=='rondel')disc(.12,.04,py,TR);
  else if(K=='tachi')disc(.06,.04,py,TR);
  else if(K=='sun'){spike(g,0,py,0,-1,.06,.25,TR);S.forEach(s=>spike(g,0,py,s*.6,-.8,.03,.14,TR))}
+ else if(K=='aegis'){const pb=new THREE.Mesh(new THREE.CylinderGeometry(.1,.075,.14,8),TR);pb.position.y=py-.02;g.add(pb);const rg=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.05,12),M);rg.position.y=py+.07;g.add(rg);spike(g,0,py-.09,0,-1,.07,.22,TR)}
  else if(K=='crystal'){const pb=new THREE.Mesh(new THREE.BoxGeometry(.16,.07,.12),TR);pb.position.y=py;g.add(pb)}
  else if(K=='sweep')disc(.07,.05,py,TR);
  else if(K=='wingq')disc(.08,.05,py,TR);
@@ -429,7 +485,7 @@ function buildSword(l){
  else if(K=='moon'){disc(.08,.05,py,TR);spike(g,0,py,0,-1,.04,.2,TR)}
  else if(K=='abyss'){spike(g,0,py,0,-1,.06,.28,TR);S.forEach(s=>spike(g,0,py,s*.7,-.7,.03,.16,TR))}
  else{spike(g,0,py,0,-1,.06,.25,TR);S.forEach(s=>spike(g,0,py,s*.8,-.6,.035,.18,TR))}
- g.position.y=-(L-.73)/2;g.userData={L,aura:auraM,sw:swpM,gc:new THREE.Color(T.glow||0xffffff),hi:l>=18};if(false){const og=new THREE.Group(),om=new THREE.MeshBasicMaterial({color:T.glow,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false});for(let i=0;i<2;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.5+i*.18,.008,6,64),om);r.rotation.x=1.2-i*.7;og.add(r)}og.position.y=L*.45;g.add(og);g.userData.orb=og}
+ g.position.y=-(L-.13-GL)/2;g.userData={L,aura:auraM,sw:swpM,gc:new THREE.Color(T.glow||0xffffff),hi:l>=18};if(false){const og=new THREE.Group(),om=new THREE.MeshBasicMaterial({color:T.glow,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false});for(let i=0;i<2;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.5+i*.18,.008,6,64),om);r.rotation.x=1.2-i*.7;og.add(r)}og.position.y=L*.45;g.add(og);g.userData.orb=og}
  sword=g;pivot.add(g);
  if(T.glow&&T.z==null){const n=l>=18?200:70,pr=new Float32Array(n*3),fu=[],fx=[],fz=[],fs=[];
   for(let i=0;i<n;i++){fu.push(.1+Math.random()*.9);fx.push((Math.random()-.5)*2.2);fz.push((Math.random()-.5)*.25);fs.push(.04+Math.random()*.08)}
@@ -437,7 +493,7 @@ function buildSword(l){
   pts=new THREE.Points(pgeo,new THREE.PointsMaterial({color:T.glow,size:l>=18?.09:.07,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));
   g.add(pts);g.userData.fx={fu,fx,fz,fs,ofs,W,L}}
  const c=new THREE.Color(T.glow||0x6b7488);
- ring.material.color.copy(c);gl.color.copy(c);GI=T.glow?(l>=18?2.8:1.6):0;gl.intensity=GI;
+ ring.material.color.copy(c);gl.color.copy(c);GI=T.glow?(l>=18?2:1.4):0;gl.intensity=GI;
  document.documentElement.style.setProperty('--g','#'+c.getHexString());
  z21(T,g,L,W,ofs);
 }
@@ -446,15 +502,15 @@ function buildSword(l){
 const $=id=>document.getElementById(id);
 let st={tries:0,ok:0,keep:0,brk:0,best:0},busy=false,logs=[];
 function ui(){
- invUI();save();
- if(!has){$('lv').textContent='—';$('nm').textContent='검 없음';$('tx').textContent='검 생성 버튼으로 새 검을 만드세요';$('b1').style.width=$('b2').style.width=$('b3').style.width='0%';$('p1').textContent=$('p2').textContent=$('p3').textContent='';$('btn').disabled=true;$('btn').textContent='검 없음';return}
+ checkReward();invUI();save();$('sk').textContent='영혼 스택 '+stacks+'/10 · 강화당 −'+stCost();$('bv').style.opacity=stacks>0?String(.3+stacks*.07):'0';$('bv').classList.toggle('f',stacks>=10);
+ if(!has){$('lv').textContent='—';$('nm').textContent='검 없음';$('tx').textContent='검 생성 버튼으로 새 검을 만드세요';$('b1').style.width=$('b2').style.width=$('b3').style.width='0%';$('p1').textContent=$('p2').textContent=$('p3').textContent='';$('btn').disabled=true;$('btl').textContent='검 없음';return}
  $('lv').textContent='+'+level;$('nm').textContent=tier.name;
  $('stat').textContent='시도 '+st.tries+' · 성공 '+st.ok+' · 파괴 '+st.brk+' · 최고 +'+st.best;
- if(level>=20){$('tx').textContent='최대 강화 달성!';$('b1').style.width=$('b2').style.width=$('b3').style.width='0%';$('p1').textContent=$('p2').textContent=$('p3').textContent='';$('btn').disabled=true;$('btn').textContent=level+'강 완성';return}
- const r0=R[level],r=fever?[r0[0],r0[1]+r0[2],0]:r0;$('tx').textContent=level+'강 → '+(level+1)+'강';
+ if((level>=20&&level<22)||level>=MAXL){$('tx').textContent='최대 강화 달성!';$('b1').style.width=$('b2').style.width=$('b3').style.width='0%';$('p1').textContent=$('p2').textContent=$('p3').textContent='';$('btn').disabled=true;$('btl').textContent='최대';return}
+ const rr=rates(),r=[rr[0],rr[1],rr[2]];$('tx').textContent=level+'강 → '+(level+1)+'강'+(level>=22?(matIdx()<0?' · 재료 없음':' · 재료 +'+inv[matIdx()].lv+'강'):'');
  $('b1').style.width=r[0]+'%';$('b2').style.width=r[1]+'%';$('b3').style.width=r[2]+'%';
- $('p1').textContent='성공 '+r[0]+'%';$('p2').textContent='유지 '+r[1]+'%';$('p3').textContent='파괴 '+r[2]+'%';
- $('btn').disabled=busy||lock;$('btn').textContent=busy?'강화 중...':lock?'잠시만...':fever?'강화하기 (피버!)':'강화하기';
+ $('p1').textContent='성공 '+r[0]+'%'+(rr[3]?' ×2':'');$('p2').textContent='유지 '+r[1]+'%';$('p3').textContent='파괴 '+r[2]+'%';
+ $('btn').disabled=busy||lock||(level>=22&&matIdx()<0);$('btl').textContent=busy?'강화 중':lock?'잠시만':(level>=22&&matIdx()<0)?'재료 필요':'강화하기';
 }
 function log(t){logs.unshift(t);logs=logs.slice(0,2);$('log').innerHTML=logs.join('<br>')}
 function say(t,col,f){const m=$('msg');m.textContent=t;m.style.color=col;m.classList.remove('s');void m.offsetWidth;m.classList.add('s');
@@ -469,28 +525,31 @@ function shatter(){
   scene.add(s);shards.push(s)}
 }
 function enhance(){
- if(busy||lock||!has||level>=20)return;busy=true;st.tries++;if(!fever){if(fcount>=need()){fcount=0;startFever()}else fcount++}const prot=fever;ui();shake=1;SFX.start();
+ if(busy||lock||!has||(level>=20&&level<22)||level>=MAXL)return;
+ let mi=-1;if(level>=22){mi=matIdx();if(mi<0){say('재료가 될 10강 이상 검이 필요해요','#f87171',null);return}inv.splice(mi,1)}
+ const c=stCost(),boost=stacks>=c;if(stacks>0){stacks-=Math.min(stacks,c);slosh=5}
+ busy=true;st.tries++;ui();shake=1;SFX.start();
  setTimeout(()=>{
-  const [s,k]=R[level],x=Math.random()*100;
-  shake=0;
+  const [s0,k0]=level>=22?R22[level-22]:R[level],d0=100-s0-k0,s=boost?Math.min(s0*2,100-d0):s0,k=100-s-d0,x=Math.random()*100;
+  shake=0;spark(28,0,BASE+.1);
   if(x<s){if(level==0)line=0;if(level==5&&line<10)line=Math.floor(Math.random()*LINES.length);level++;st.ok++;st.best=Math.max(st.best,level);buildSword(level);successFx();
    SFX.ok();say('강화 성공! +'+level,'#4ade80',null);log(''+(level-1)+'강 → '+level+'강 성공');}
-  else if(x<s+k||prot){const sv=x>=s+k;st.keep++;SFX.keep();say(sv?'파괴 방지!':'강화 유지','#facc15',null);log(''+level+(sv?'강 파괴 방지! (피버타임)':'강 유지 (변화 없음)'));}
-  else{st.brk++;shatter();clearSword();SFX.bad();say('검이 파괴되었습니다','#f87171','#ff2a2a');
-   log(''+level+'강 검 파괴! 0강부터 다시 시작');has=false;level=0;fcount=0;
+  else if(x<s+k){st.keep++;SFX.keep();say('강화 유지','#facc15',null);log(''+level+'강 유지 (변화 없음)');}
+  else{st.brk++;const gb=level>=18?20:level>=15?10:0,gain=Math.round(gb*(1+[0,.3,.5,.8][UP.sd]));souls+=gain;shatter();clearSword();SFX.bad();say('검이 파괴되었습니다','#f87171','#ff2a2a');if(gain)soulPop(gain);
+   log(''+level+'강 검 파괴! 0강부터 다시 시작');has=false;level=0;
    setTimeout(()=>{busy=false;ui()},800);ui();return}
   busy=false;ui();
- },prot?fdel():450);
+ },450);
 }
 let inv=[],shown=false;const MAXI=10;
-function save(){try{localStorage.setItem('swordSave2',JSON.stringify({level,line,has,fc:fcount,up:UP,seen:[...seen],inv,st}))}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem('swordSave2')||localStorage.getItem('swordSave')||'null');if(d){has=d.has!==false;if(d.seen)d.seen.forEach(n=>seen.add(n));level=Math.min(21,Math.max(0,d.level|0));line=nl(d.line);
- inv=Array.isArray(d.inv)?d.inv.slice(0,50).map(x=>typeof x=='number'?{lv:Math.min(21,Math.max(0,x|0)),ln:0,fc:0}:{lv:Math.min(21,Math.max(0,x.lv|0)),ln:nl(x.ln),fc:Math.min(8,Math.max(0,x.fc|0))}):[];if(d.st)st=d.st;if(d.up){['fs','cs'].forEach(k=>UP[k]=Math.min(3,Math.max(0,d.up[k]|0)));UP.fr=d.up.fr?1:0}fcount=Math.min(need(),Math.max(0,d.fc|0))}}catch(e){}}
+function save(){try{localStorage.setItem('swordSave2',JSON.stringify({level,line,has,rew,souls,sk:stacks,up:UP,seen:[...seen],inv,st}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('swordSave2')||localStorage.getItem('swordSave')||'null');if(d){has=d.has!==false;rew=!!d.rew;souls=Math.max(0,d.souls|0);if(d.seen)d.seen.forEach(n=>seen.add(n));level=Math.min(25,Math.max(0,d.level|0));line=nl(d.line);
+ inv=Array.isArray(d.inv)?d.inv.slice(0,50).map(x=>typeof x=='number'?{lv:Math.min(25,Math.max(0,x|0)),ln:0}:{lv:Math.min(25,Math.max(0,x.lv|0)),ln:nl(x.ln)}):[];if(d.st)st=d.st;if(d.up){UP.cs=Math.min(3,Math.max(0,d.up.cs|0));UP.sd=Math.min(3,Math.max(0,d.up.sd|0))}stacks=Math.min(10,Math.max(0,d.sk|0))}}catch(e){}}
 let has=true;
 function invUI(){
- const cnt=inv.length+(has?1:0),full=cnt>=MAXI;inv.forEach(it=>mark(tierOf(it.lv,it.ln).name));
+ const cnt=inv.length+(has?1:0),full=cnt>=MAXI;inv.forEach(it=>{if(it.lv>=10)mark(tierOf(it.lv,it.ln).name)});
  $('inc').textContent=cnt;$('inc').style.color=full?'#ff4d4d':'#fff';$('inb').title='인벤토리 '+cnt+'/'+MAXI;$('stb').disabled=busy;
- $('ivc').textContent=cnt+'/'+MAXI;$('ivc').style.color=full?'#ff6b6b':'';
+ $('ivc').textContent=cnt+'/'+MAXI;$('soulc').textContent=souls;$('ivc').style.color=full?'#ff6b6b':'';
  const l=$('invl');l.innerHTML=cnt?'':'<div class="em">검이 없어요</div>';
  const row=(lv,ln,cur,i)=>{const r=document.createElement('div');r.className='it';
   r.innerHTML='<span><b>+'+lv+'</b> '+tierOf(lv,ln).name+(cur?' <span class="em">(사용 중)</span>':'')+'</span>';
@@ -506,14 +565,31 @@ let seen=new Set();
 const mark=n=>{if(n)seen.add(n)};
 const HELP=[
  ['강화','강화하기 버튼으로 검을 한 단계씩 올려요. 단계마다 성공, 유지, 파괴 확률이 달라요. 확률은 화면 아래 막대에서 확인해요. 파괴되면 검이 사라지고, 검 생성 버튼을 눌러야 새 검이 나와요. 20강이 최대 강화예요.'],
- ['피버타임','강화하기를 8번 누르면 검 이름 아래 다이아몬드 8개가 모두 채워져요. 그다음 강화부터 5초 동안 피버타임이 시작돼요. 피버타임 중에는 검이 파괴되지 않고 파괴 확률도 0%로 표시돼요. 끝나면 0.5초 동안 버튼이 잠겨요. 다이아몬드는 검마다 따로 저장돼요.'],
  ['검 생성과 인벤토리','검 생성 버튼은 새 검을 만들고, 들고 있던 검은 인벤토리에 넣어요. 인벤토리(가방)에는 사용 중인 검을 포함해 최대 10자루가 들어가요. 꺼내기로 검을 바꾸고, 삭제로 지울 수 있어요. 10자루가 차면 숫자가 빨간색으로 바뀌어요.'],
- ['업그레이드','인벤토리에 있는 검을 소비해서 영구 효과를 얻어요(사용 중인 검은 못 써요). 피버 강화 속도는 3번까지 가능하고 15강, 17강, 19강 이상 검이 필요해요. 피버타임 중 강화 간격이 점점 빨라져요. 생성 검 시작 단계도 3번까지 가능하고 필요한 검은 같아요. 새 검이 2강, 4강, 6강에서 시작해요. 피버 필요 횟수 감소는 한 번만 가능하고 19강 이상 검이 필요해요. 다이아몬드가 8개에서 6개로 줄어요.'],
- ['합성','20강 검 하나와 재료 검 하나를 합쳐서 21강 검을 만들어요. 재료가 15강에서 19강이면 성공 확률이 10%이고, 20강이면 100%예요. 성공하면 두 검이 사라지고 21강 검 5종 중 하나가 랜덤으로 나와요. 실패하면 재료 검만 사라져요.'],
- ['21강 검','더 이상 강화할 수 없는 최종 검이에요. 5종 모두 모양과 이펙트가 서로 달라요. 합성으로만 얻을 수 있어요.'],
- ['도감','지금까지 만나 본 검이 기록돼요. 아직 못 본 검은 ???로 보여요. A, B, C 계열과 21강 검을 모두 모아 보세요. 6강부터는 계열이 랜덤으로 정해져요.'],
+ ['검의 영혼','15강에서 17강 검이 강화 중 파괴되면 검의 영혼 10개, 18강 이상 검이 파괴되면 20개를 얻어요. 왼쪽 위에 보유 개수가 보이고, 얻을 때 파란 글씨로 +숫자가 떠요.'],
+ ['영혼 스택','강화 버튼을 꾹 누르면 검의 영혼이 1개씩 영혼 스택으로 바뀌며 버튼 위에서 파란 물줄기가 떨어져 아래부터 액체가 차오르고, 찬 만큼 다이아몬드 테두리도 파랗게 변해요. 오래 누를수록 많이 쌓이고 최대 10개예요. 스택이 있는 상태로 강화하면 성공 확률이 2배가 되고 스택이 줄어요. 소모량은 14강 이상 2개, 16강 이상 3개, 18강 이상 5개이고 그보다 낮으면 1개예요. 스택이 소모량보다 모자라면 남은 스택을 모두 쓰고 확률 2배는 적용되지 않아요. 성공, 유지, 파괴 어느 결과든 스택은 줄어요. 스택이 가득 차면 액체가 더 진한 파란색이 돼요.'],
+ ['업그레이드','검의 영혼으로 영구 효과를 얻어요. 생성 검 시작 단계는 3번까지 가능하고 영혼이 50개, 80개, 150개 필요해요. 새 검이 2강, 4강, 6강에서 시작해요. 검의 영혼 획득량도 3번까지 가능하고 영혼이 200개, 300개, 500개 필요해요. 획득량이 30%, 50%, 80%로 늘어나요.'],
+ ['합성','20강 검 하나와 재료 검 하나를 합쳐서 21강 검을 만들어요. 재료가 15강에서 19강이면 성공 확률이 10%이고, 20강이면 100%예요. 성공하면 두 검이 사라지고 21강 검 6종 중 하나가 랜덤으로 나와요. 실패하면 재료 검만 사라져요.'],
+ ['21강 검','더 이상 강화할 수 없는 최종 검이에요. 6종 모두 모양과 이펙트가 서로 달라요. 합성으로만 얻을 수 있어요.'],
+ ['도감','지금까지 만난 10강 이상 검이 계열 구분 없이 단계 순서로 기록돼요. 아직 못 본 검은 ???로 보여요. 10강 미만 검은 등록되지 않아요. 모두 모으면 22강 보상 검을 받아요.'],
+ ['도감 완성 보상','도감을 모두 채우면 22강 검 왕의 맹세검을 받아요. 최종 보상 검이라 더 이상 강화할 수 없어요. 인벤토리가 가득 차 있으면 자리가 생길 때 받아요.'],
  ['설정','효과음 크기를 조절하고 코드를 입력할 수 있어요.']];
 const UPDATES=[
+ ['2026-11-30','22강 검을 사진에 더 가깝게 다듬었어요. 날은 조금 짧고 좁게, 손잡이는 더 길게, 날개는 날 쪽으로 더 휘게 바꿨어요.'],
+ ['2026-11-30','검의 영혼 획득량 업그레이드(30%, 50%, 80%)를 추가했어요. 22강 검(왕의 맹세검)을 새 사진처럼 독수리 날개 코등이와 금색 선, 청록 보석이 있는 모양으로 바꿨어요.'],
+ ['2026-11-30','영혼 스택이 있으면 화면 가장자리가 파랗게 빛나요. 유지(망치 소리), 파괴(깨지는 소리), 성공(맑은 종소리) 효과음을 바꾸고 강화할 때 불똥이 튀어요.'],
+ ['2026-11-30','파란 액체가 아래부터 차오르고 찬 만큼 테두리가 파랗게 변해요. 강화하면 결과와 상관없이 스택이 줄어요.'],
+ ['2026-11-30','피버타임과 관련 업그레이드를 없앴어요. 검의 영혼 획득과 업그레이드 비용을 10배로 늘렸어요. 강화 버튼을 꾹 눌러 영혼 스택을 쌓고, 스택이 있으면 성공 확률이 2배가 돼요.'],
+ ['2026-11-29','검의 영혼 아이템을 추가했어요. 업그레이드는 영혼으로 하고, 강화 버튼을 망치 그림으로 바꿔 아래 버튼들과 함께 배치했어요. 벽 부수기는 뺐고 파란 삼각 장식은 처음 모양으로 돌렸어요.'],
+ ['2026-11-29','검에 비추는 빛 효과를 줄였어요.'],
+ ['2026-11-29','왕의 맹세검: 파란 삼각 장식을 하나만 두고 스스로 파랗게 빛나게 했어요. 노란 보석도 은은하게 빛나요.'],
+ ['2026-11-29','파란 삼각 장식이 정면에서 안 보이던 문제를 다시 고쳤어요(날 표면 위로 띄우고 은은하게 빛나게 했어요).'],
+ ['2026-11-29','파란 삼각 장식을 가장 처음 모양으로 되돌렸어요.'],
+ ['2026-11-29','왕의 맹세검: 파란 장식은 이전의 삼각 장식으로 되돌리고, 코등이 중심의 노란 큰 보석을 앞면과 뒷면 양쪽에 박았어요.'],
+ ['2026-11-29','왕의 맹세검: 날에 파란 보석 2개, 코등이 중심에 노란 큰 보석 1개로 바꿨어요.'],
+ ['2026-11-29','22강 검은 더 이상 강화할 수 없어요. 도감은 계열 구분 없이 10강 이상 검만 등록돼요. 한쪽 날 검 등 날이 코등이보다 두껍던 문제를 고치고, 왕의 맹세검 파란 장식을 잘 보이게 했어요. 코등이에 노란 다이아몬드를 박았어요.'],
+ ['2026-11-29','도감을 완성하면 22강 검(왕의 맹세검)을 받아요.'],
+ ['2026-11-29','21강 불 컨셉 검(염제의 대검)을 추가했어요. 17강→18강 확률을 성공 9%, 파괴 12%로 조정했어요.'],
  ['2026-11-29','도움말 버튼과 도감 버튼을 추가했어요.'],
  ['2026-11-29','버튼 아이콘을 흰색의 굵은 그림으로 바꾸고, 모든 창을 유리 질감으로 통일했어요.'],
  ['2026-11-29','피버타임 중 확률 표시에서 파괴를 0%로 보여줘요.'],
@@ -526,28 +602,65 @@ function helpUI(){
  el.innerHTML='<div class="hs">'+HELP.map(h=>'<h4>'+h[0]+'</h4><p>'+h[1]+'</p>').join('')+'<h4>업데이트 내역</h4>'+UPDATES.map(u=>'<p class="up"><b>'+u[0]+'</b> '+u[1]+'</p>').join('')+'</div>'}
 function dexUI(){
  const el=$('dxl');el.innerHTML='';
- const gs=[['A 계열',TIERS,0],['B 계열',LB,5],['C 계열',LC,5],['21강 검',V21,0]],all=new Set();
- gs.forEach(g=>g[1].forEach(t=>{if(t.n>=g[2])all.add(t.name)}));
- let c=0;all.forEach(n=>{if(seen.has(n))c++});$('dxc').textContent=c+'/'+all.size;
- gs.forEach(g=>{const h=document.createElement('div');h.className='dg';h.textContent=g[0];el.appendChild(h);
-  g[1].forEach((x,i)=>{if(x.n<g[2])return;const nx=g[1][i+1],st=g[2]?Math.max(x.n,6):x.n,rg=nx?(nx.n-1>st?st+'~'+(nx.n-1):''+st)+'강':st+'강',ok=seen.has(x.name),hx=v=>'#'+v.toString(16).padStart(6,'0');
-   const r=document.createElement('div');r.className='dr';r.style.opacity=ok?1:.45;
-   r.innerHTML='<i style="background:'+(ok?'linear-gradient(135deg,'+hx(x.c1)+','+hx(x.c2)+')':'#555')+'"></i><span>'+(ok?x.name:'???')+'</span><span class="rg">'+rg+'</span>';el.appendChild(r)})})}
+ const L=dexList(),hx=v=>'#'+v.toString(16).padStart(6,'0');
+ let c=0;L.forEach(d=>{if(seen.has(d.x.name))c++});$('dxc').textContent=c+'/'+L.length;
+ const row=(x,rg,ok)=>{const r=document.createElement('div');r.className='dr';r.style.opacity=ok?1:.45;
+  r.innerHTML='<i style="background:'+(ok?'linear-gradient(135deg,'+hx(x.c1)+','+hx(x.c2)+')':'#555')+'"></i><span>'+(ok?x.name:'???')+'</span><span class="rg">'+rg+'</span>';el.appendChild(r)};
+ L.forEach(d=>row(d.x,d.s==d.e?d.s+'강':d.s+'~'+d.e+'강',seen.has(d.x.name)));
+ const h=document.createElement('div');h.className='dg';h.textContent='보상 검 (도감 완성)';el.appendChild(h);
+ row(V22,'22강',seen.has(V22.name))}
 function hideP(){['inv','up','sy','hp','dx'].forEach(i=>$(i).style.display='none');shown=false}
 $('hb').onclick=()=>{const o=$('hp').style.display!='block';hideP();if(o){helpUI();$('hp').style.display='block'}};
 $('hpc').onclick=()=>{$('hp').style.display='none'};
 $('dxb').onclick=()=>{const o=$('dx').style.display!='block';hideP();if(o){dexUI();$('dx').style.display='block'}};
 $('dxx').onclick=()=>{$('dx').style.display='none'};
+const R22=[[50,45,5],[35,60,5],[20,75,5]],MAXL=22;
+let rew=false,rewWait=false;
+const DEXG=()=>[['A 계열',TIERS,0],['B 계열',LB,5],['C 계열',LC,5],['21강 검',V21,0]];
+function dexList(){const m=new Map();
+ [[TIERS,0],[LB,5],[LC,5],[V21,0]].forEach(([arr,mn])=>arr.forEach((x,i)=>{if(x.n<mn)return;const nx=arr[i+1],st=mn?Math.max(x.n,6):x.n,e=nx?nx.n-1:x.n;if(e<10||m.has(x.name))return;m.set(x.name,{x,s:st,e})}));
+ return [...m.values()].sort((a,b)=>a.s-b.s||a.e-b.e)}
+function dexSet(){return new Set(dexList().map(d=>d.x.name))}
+function matIdx(){let mi=-1,b=1e9;inv.forEach((it,i)=>{if(it.lv>=10&&it.lv<b){b=it.lv;mi=i}});return mi}
+function checkReward(){
+ if(rew||busy)return;
+ for(const n of dexSet())if(!seen.has(n))return;
+ if(!has){rew=true;has=true;level=22;line=20;buildSword(level);say('도감 완성! 22강 왕의 맹세검 획득','#ffe27a',null);SFX.ok();successFx();ui()}
+ else if(inv.length+1<MAXI){rew=true;inv.push({lv:22,ln:20});say('도감 완성! 22강 왕의 맹세검이 인벤토리에 들어왔어요','#ffe27a',null);SFX.ok();successFx();ui()}
+ else if(!rewWait){rewWait=true;say('도감 완성! 인벤토리에 자리가 생기면 22강 검을 받아요','#ffe27a',null)}}
+
+const SP={max:600,pos:null,col:null,geo:null,mesh:null,pt:null,pgeo:null,ppos:null};
+const sp=[];
+function sparkInit(){
+ if(SP.mesh)return;
+ SP.pos=new Float32Array(SP.max*6);SP.col=new Float32Array(SP.max*6);SP.ppos=new Float32Array(SP.max*3);
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(SP.pos,3));g.setAttribute('color',new THREE.BufferAttribute(SP.col,3));g.setDrawRange(0,0);
+ SP.mesh=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));SP.mesh.frustumCulled=false;scene.add(SP.mesh);SP.geo=g;
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(SP.ppos,3));pg.setDrawRange(0,0);
+ SP.pt=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffc060,size:.1,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));SP.pt.frustumCulled=false;scene.add(SP.pt);SP.pgeo=pg}
+function spark(n,cx,cy){
+ sparkInit();
+ for(let i=0;i<n&&sp.length<SP.max;i++){const a=Math.random()*6.283,u=Math.random(),spd=2.5+Math.random()*5;
+  sp.push({x:cx+(Math.random()-.5)*.2,y:cy+(Math.random()-.5)*.3,z:.3,vx:Math.cos(a)*spd*(.4+u),vy:Math.sin(a)*spd*(.5+u)+1.2,vz:(Math.random()-.2)*3,l:.5+Math.random()*.5})}}
+function sparkStep(dt){
+ if(!SP.mesh)return;
+ for(let i=sp.length-1;i>=0;i--){const s=sp[i];s.l-=dt;if(s.l<=0){sp.splice(i,1);continue}s.vy-=9*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.z+=s.vz*dt}
+ sp.forEach((s,i)=>{const b=i*6,f=Math.min(1,s.l*2);
+  SP.pos[b]=s.x;SP.pos[b+1]=s.y;SP.pos[b+2]=s.z;SP.pos[b+3]=s.x-s.vx*.035;SP.pos[b+4]=s.y-s.vy*.035;SP.pos[b+5]=s.z-s.vz*.035;
+  SP.col[b]=f;SP.col[b+1]=.85*f;SP.col[b+2]=.4*f;SP.col[b+3]=f;SP.col[b+4]=.45*f;SP.col[b+5]=.1*f;
+  SP.ppos[i*3]=s.x;SP.ppos[i*3+1]=s.y;SP.ppos[i*3+2]=s.z});
+ SP.geo.setDrawRange(0,sp.length*2);SP.geo.attributes.position.needsUpdate=true;SP.geo.attributes.color.needsUpdate=true;
+ SP.pgeo.setDrawRange(0,sp.length);SP.pgeo.attributes.position.needsUpdate=true}
 function createSword(){
  if(busy)return;
  if(inv.length+(has?1:0)>=MAXI){say('인벤토리가 가득 찼어요','#f87171',null);return}
- if(has)inv.push({lv:level,ln:line,fc:fcount});
- has=true;level=startLv();line=level>=6?Math.floor(Math.random()*LINES.length):0;fcount=0;cancelFever();
+ if(has)inv.push({lv:level,ln:line});
+ has=true;level=startLv();line=level>=6?Math.floor(Math.random()*LINES.length):0;
  buildSword(level);ui();SFX.click()}
 function takeOut(i){
  if(busy)return;const it=inv[i];
- if(has)inv[i]={lv:level,ln:line,fc:fcount};else inv.splice(i,1);
- has=true;level=it.lv;line=it.ln;fcount=Math.min(it.fc||0,need());cancelFever();buildSword(level);ui()}
+ if(has)inv[i]={lv:level,ln:line};else inv.splice(i,1);
+ has=true;level=it.lv;line=it.ln;buildSword(level);ui()}
 let cdYes=null;
 function ask(m,y,lb){$('cdy').textContent=lb||'삭제';$('cdm').textContent=m;cdYes=y;$('cd').style.display='flex'}
 $('cdn').onclick=()=>{$('cd').style.display='none';cdYes=null};
@@ -577,47 +690,39 @@ function doFuse(){
  busy=true;ui();SFX.start();say('합성 중...','#ffe27a',null);shake=1;
  setTimeout(()=>{
   shake=0;
-  const N={lv:21,ln:20+Math.floor(Math.random()*5),fc:0};
+  const N={lv:21,ln:20+Math.floor(Math.random()*V21.length)};
   if(ok){
-   if(bid==-1){level=N.lv;line=N.ln;fcount=0;cancelFever();buildSword(level)}else inv[bid]=N;
-   if(mid==-1){has=false;level=0;fcount=0;clearSword()}else inv.splice(mid,1);
+   if(bid==-1){level=N.lv;line=N.ln;buildSword(level)}else inv[bid]=N;
+   if(mid==-1){has=false;level=0;clearSword()}else inv.splice(mid,1);
    SFX.ok();successFx();setTimeout(successFx,250);setTimeout(()=>{SFX.ok();successFx()},500);
    say('합성 성공! 21강 '+tierOf(21,N.ln).name,'#ffe27a',null)}
   else{
-   if(mid==-1){has=false;level=0;fcount=0;clearSword()}else inv.splice(mid,1);
+   if(mid==-1){has=false;level=0;clearSword()}else inv.splice(mid,1);
    SFX.keep();say('합성 실패','#f87171',null)}
   sb=null;sm=null;busy=false;ui();syUI()},1500)}
 function delSword(i){
  if(busy)return;const cur=i<0,it=cur?{lv:level,ln:line}:inv[i];if(!it)return;
  ask('+'+it.lv+' '+tierOf(it.lv,it.ln).name+(cur?' (사용 중)':'')+' 검을 삭제할까요?\n삭제한 검은 되돌릴 수 없어요.',()=>{
   if(busy)return;
-  if(cur){has=false;level=0;fcount=0;cancelFever();clearSword()}else inv.splice(i,1);
+  if(cur){has=false;level=0;clearSword()}else inv.splice(i,1);
   pk=null;cf=-1;ui()})}
-const UPS=[['fs','피버 강화 속도',3,[15,17,19]],['cs','생성 검 시작 단계',3,[15,17,19]],['fr','피버 필요 횟수 감소',1,[19]]];
+let souls=0;
+const UPS=[['cs','생성 검 시작 단계',3,[50,80,150]],['sd','검의 영혼 획득량',3,[200,300,500]]];
 let pk=null,cf=-1;
-function upDesc(k){
- if(k=='fs'){const a=[450,330,240,160];return '피버타임 강화 간격 '+a[UP.fs]+'ms'+(UP.fs<3?' → '+a[UP.fs+1]+'ms':'')}
- if(k=='cs')return '새 검 시작 단계 '+UP.cs*2+'강'+(UP.cs<3?' → '+(UP.cs+1)*2+'강':'');
- return '피버 필요 다이아 '+need()+'개'+(UP.fr?'':' → 6개')}
+function upDesc(k){if(k=='sd'){const a=[0,30,50,80];return '검의 영혼 획득량 +'+a[UP.sd]+'%'+(UP.sd<3?' → +'+a[UP.sd+1]+'%':'')}return '새 검 시작 단계 '+UP.cs*2+'강'+(UP.cs<3?' → '+(UP.cs+1)*2+'강':'')}
 function upUI(){
- const el=$('upl');el.innerHTML='';
+ const el=$('upl');el.innerHTML='<div class="em">보유한 검의 영혼 '+souls+'개</div>';
  UPS.forEach(u=>{const k=u[0],lv=UP[k],mx=u[2],r=document.createElement('div');r.className='ur';
   r.innerHTML='<b>'+u[1]+' ('+lv+'/'+mx+')</b><div class="em">'+upDesc(k)+'</div>';
   const b=document.createElement('button');
   if(lv>=mx){b.textContent='최대';b.disabled=true}
-  else{const rq=u[3][lv];b.textContent=rq+'강 이상 검 소비';b.disabled=busy;b.onclick=()=>{pk=pk==k?null:k;cf=-1;upUI()}}
-  r.appendChild(b);
-  if(pk==k&&lv<mx){const rq=u[3][lv],c=inv.map((it,i)=>[it,i]).filter(x=>x[0].lv>=rq);
-   if(!c.length)r.insertAdjacentHTML('beforeend','<div class="em">소비할 수 있는 검이 없어요 (사용 중인 검은 불가)</div>');
-   c.forEach(x=>{const it=x[0],i=x[1],q=document.createElement('div');q.className='it';q.innerHTML='<span><b>+'+it.lv+'</b> '+tierOf(it.lv,it.ln).name+'</span>';
-    const bb=document.createElement('button');
-    if(cf==i){bb.textContent='소비 확인';bb.onclick=()=>doUp(k,i)}else{bb.textContent='선택';bb.onclick=()=>{cf=i;upUI()}}
-    q.appendChild(bb);r.appendChild(q)})}
-  el.appendChild(r)})}
-function doUp(k,i){
- if(busy)return;const u=UPS.find(x=>x[0]==k);
- if(UP[k]>=u[2]||!inv[i]||inv[i].lv<u[3][UP[k]])return;
- inv.splice(i,1);UP[k]++;pk=null;cf=-1;fcount=Math.min(fcount,need());if(k=='cs'&&has&&level==0){level=startLv();line=level>=6?Math.floor(Math.random()*LINES.length):0;buildSword(level)}ui();upUI();SFX.ok()}
+  else{const c=u[3][lv];b.textContent='검의 영혼 '+c+'개';b.disabled=busy||souls<c;b.onclick=()=>ask(u[1]+' 업그레이드\n검의 영혼 '+c+'개를 사용해요.',()=>doUp(k),'업그레이드')}
+  r.appendChild(b);el.appendChild(r)})}
+function doUp(k){
+ if(busy)return;const u=UPS.find(x=>x[0]==k);if(UP[k]>=u[2])return;const c=u[3][UP[k]];if(souls<c)return;
+ souls-=c;UP[k]++;
+ if(k=='cs'&&has&&level==0){level=startLv();line=level>=6?Math.floor(Math.random()*LINES.length):0;buildSword(level)}
+ ui();upUI();SFX.ok()}
 $('stb').onclick=createSword;
 $('inb').onclick=()=>{$('hp').style.display=$('dx').style.display='none';shown=!shown;$('inv').style.display=shown?'block':'none';if(shown){$('up').style.display='none';$('sy').style.display='none'}};
 $('upb').onclick=()=>{$('hp').style.display=$('dx').style.display='none';const o=$('up').style.display!='block';$('up').style.display=o?'block':'none';if(o){shown=false;$('inv').style.display='none';$('sy').style.display='none';pk=null;cf=-1;upUI()}};
@@ -639,11 +744,11 @@ function noise(t0,d,v,hp){const a=ac();if(!a)return;const n=Math.floor(a.sampleR
  s.connect(f);f.connect(g);g.connect(mg);s.start(a.currentTime+t0)}
 const SFX={
  start(){[0,.15,.3].forEach((t,i)=>{noise(t,.08,.5,2500);tone(700+i*150,t,.12,'triangle',.4,400)})},
- ok(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.5,'sine',.3));tone(2093,.3,.7,'triangle',.12);noise(.3,.4,.08,6000)},
- keep(){tone(220,0,.25,'sine',.4,120);noise(0,.1,.15,400)},
- bad(){noise(0,.9,.6,1500);tone(120,0,.6,'sawtooth',.4,40);tone(3000,0,.3,'square',.08,1000);[.05,.12,.2].forEach(t=>noise(t,.15,.4,5000))},
+ ok(){tone(1318,0,.45,'sine',.32);tone(2636,0,.3,'triangle',.08);tone(1760,.14,.9,'sine',.34);tone(3520,.14,.5,'triangle',.08);noise(.14,.25,.05,7000)},
+ keep(){noise(0,.07,.7,3500);tone(150,0,.2,'square',.4,70);tone(1250,0,.35,'triangle',.2,800);tone(2100,0,.18,'sine',.1,1500)},
+ bad(){[0,.05,.11,.18,.26].forEach((t,i)=>noise(t,.12+i*.03,.5-i*.07,2500+i*1200));tone(2800,0,.3,'triangle',.12,900);tone(2200,.06,.35,'triangle',.1,700);tone(1700,.14,.4,'triangle',.08,500);tone(110,0,.25,'sawtooth',.25,50)},
  click(){tone(600,0,.05,'square',.1)}};
-const nl=v=>{v|=0;if(v>=20)return 20+(v-20)%5;return v>=10?10+(v-10)%LINES.length:v%LINES.length};
+const nl=v=>{v|=0;if(v>=20)return 20+(v-20)%6;return v>=10?10+(v-10)%LINES.length:v%LINES.length};
 function admPrev(){const lv=+$('ar').value,ln=+$('al').value;$('av').textContent=lv;$('an').textContent='+'+lv+' '+tierOf(lv,ln>=20?ln:10+ln).name}
 function admShow(){$('ad').style.display=adm?'flex':'none';if(adm)admPrev()}
 $('sb').onclick=()=>{$('vr').value=Math.round(vol*100);$('vv').textContent=Math.round(vol*100);$('sp').style.display='flex';admShow()};
@@ -655,17 +760,47 @@ $('cb').onclick=()=>{const c=$('ci').value.trim();
  if(c==='MonaDmin15'){adm=true;try{localStorage.setItem('swordAdmin','1')}catch(e){}$('cm').textContent='관리자 모드가 활성화되었어요';$('ci').value='';admShow();SFX.ok()}
  else{$('cm').textContent='올바르지 않은 코드예요';SFX.keep()}};
 $('ar').oninput=admPrev;$('al').onchange=admPrev;
-$('as').onclick=()=>{if(busy)return;has=true;level=+$('ar').value;line=+$('al').value>=20?+$('al').value:10+(+$('al').value);fcount=0;cancelFever();buildSword(level);log('관리자: +'+level+' '+tier.name+' 지급');ui();SFX.click()};
+$('as').onclick=()=>{if(busy)return;has=true;level=+$('ar').value;line=+$('al').value>=20?+$('al').value:10+(+$('al').value);buildSword(level);log('관리자: +'+level+' '+tier.name+' 지급');ui();SFX.click()};
 $('aa').onclick=()=>{if(busy)return;if(inv.length+(has?1:0)>=MAXI){log('인벤토리가 가득 찼어요');return}
- const lv=Math.max(1,+$('ar').value),ln=+$('al').value>=20?+$('al').value:10+(+$('al').value);inv.push({lv,ln,fc:0});log('관리자: +'+lv+' '+tierOf(lv,ln).name+' 인벤토리에 추가');ui();SFX.click()};
-let UP={fs:0,cs:0,fr:0};const need=()=>UP.fr?6:8,fdel=()=>[450,330,240,160][UP.fs],startLv=()=>UP.cs*2;
-let fever=false,fEnd=0,lock=false,fcount=0,fTimer=0,_fv='';
-function startFever(){fever=true;fEnd=performance.now()+5000;clearTimeout(fTimer);fTimer=setTimeout(endFever,5000);document.body.classList.add('fever');SFX.ok();log('피버타임 시작! 5초 동안 검이 파괴되지 않아요')}
-function cancelFever(){if(!fever)return;fever=false;clearTimeout(fTimer);document.body.classList.remove('fever')}
-function endFever(){fever=false;document.body.classList.remove('fever');lock=true;ui();setTimeout(()=>{lock=false;ui()},500)}
-function fvUI(){const nd=need(),n=fever?nd:fcount,tx=fever?'피버타임 '+Math.max(0,(fEnd-performance.now())/1000).toFixed(1)+'초':(fcount>=nd?'다음 강화부터 피버타임!':''),k=n+tx+nd;if(k!==_fv){_fv=k;const d=$('dm').children;for(let i=0;i<8;i++){d[i].className=i<n?'on':'';d[i].style.display=i<nd?'':'none'}$('ft').textContent=tx}}
-$('btn').onclick=enhance;
-$('rs').onclick=()=>{if(busy)return;ask('현재 검과 기록을 초기화할까요?\n인벤토리의 검은 그대로 남아요.',()=>{has=true;level=startLv();line=level>=6?Math.floor(Math.random()*LINES.length):0;fcount=0;cancelFever();st={tries:0,ok:0,keep:0,brk:0,best:0};logs=[];$('log').innerHTML='';buildSword(level);ui()},'초기화')};
+ const lv=Math.max(1,+$('ar').value),ln=+$('al').value>=20?+$('al').value:10+(+$('al').value);inv.push({lv,ln});log('관리자: +'+lv+' '+tierOf(lv,ln).name+' 인벤토리에 추가');ui();SFX.click()};
+let UP={cs:0,sd:0};const startLv=()=>UP.cs*2;
+let lock=false;
+let stacks=0;
+const hold={on:false,t:0,acc:0,charged:false,warn:false};
+let liqLv=0,slosh=0;
+const stCost=()=>level>=18?5:level>=16?3:level>=14?2:1;
+function rates(){
+ const r0=level>=22?R22[level-22]:R[level],c=stCost();
+ if(stacks>=c){const d=100-r0[0]-r0[1],ns=Math.min(r0[0]*2,100-d);return [ns,100-ns-d,d,true]}
+ return [r0[0],r0[1],r0[2],false]}
+function soulPop(n){const e=document.createElement('span');e.className='pop';e.textContent='+'+n;$('soul').appendChild(e);setTimeout(()=>e.remove(),1500)}
+function chargeStep(dt){
+ if(!hold.on)return;
+ hold.t+=dt;
+ if(hold.t>=.3){hold.charged=true;
+  if(stacks<10&&souls<=0&&!hold.warn){hold.warn=true;say('검의 영혼이 없어요','#f87171',null)}
+  hold.acc+=dt;
+  if(hold.acc>=.45&&stacks<10&&souls>0){hold.acc=0;souls--;stacks++;slosh=3;tone(760,0,.1,'sine',.25,420);ui()}}}
+function liqDraw(t,dt){
+ const L=$('liq'),S=$('strm');if(!L||!S)return;
+ liqLv+=(stacks/10-liqLv)*Math.min(1,dt*5);slosh*=Math.max(0,1-dt*1.6);
+ const full=stacks>=10,charging=hold.on&&hold.t>=.3&&stacks<10&&souls>0;
+ if(liqLv<.012&&!charging&&slosh<.05){L.setAttribute('d','');S.setAttribute('d','');$('lqclip').setAttribute('d','');return}
+ const y=97-liqLv*94,A=full?0:(liqLv>.02?1.1:0)+slosh*2.2;
+ let d='M-2 101 H102 V'+(y+Math.sin(t*5)*A).toFixed(1);
+ for(let x=102;x>=-2;x-=4)d+=' L'+x+' '+(y+A*Math.sin(x*.16+t*6+(1-x/100)*2)).toFixed(1);
+ L.setAttribute('d',d+' Z');$('lqclip').setAttribute('d',d+' Z');$('lqb').setAttribute('stroke',full?'#2f7bff':'#5db8ff');L.setAttribute('fill',full?'url(#lq2)':'url(#lq1)');
+ if(charging){const w=2.6+Math.sin(t*14)*.6;S.setAttribute('d','M'+(50-w)+' 0 L'+(50+w)+' 0 L'+(50+w*.7)+' '+y.toFixed(1)+' L'+(50-w*.7)+' '+y.toFixed(1)+' Z')}else S.setAttribute('d','')}
+const bt=$('btn');
+bt.addEventListener('pointerdown',e=>{hold.on=true;hold.t=0;hold.acc=0;hold.charged=false;hold.warn=false;if(stacks>0&&stacks<10)slosh=Math.max(slosh,2.5);try{bt.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+bt.addEventListener('pointerup',()=>{if(!hold.on)return;hold.on=false;if(!hold.charged)enhance()});
+bt.addEventListener('pointercancel',()=>{hold.on=false});
+bt.addEventListener('contextmenu',e=>e.preventDefault());
+bt.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enhance()}});
+
+$('asl').onclick=()=>{souls+=100;ui();SFX.click()};
+
+$('rs').onclick=()=>{if(busy)return;ask('현재 검과 기록을 초기화할까요?\n인벤토리의 검은 그대로 남아요.',()=>{has=true;level=startLv();line=level>=6?Math.floor(Math.random()*LINES.length):0;st={tries:0,ok:0,keep:0,brk:0,best:0};logs=[];$('log').innerHTML='';buildSword(level);ui()},'초기화')};
 cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX});
 addEventListener('pointerup',()=>drag=false);
 addEventListener('pointermove',e=>{if(drag){ry+=(e.clientX-lx)*.01;lx=e.clientX}});
@@ -675,15 +810,15 @@ addEventListener('resize',resize);resize();
 const clock=new THREE.Clock();
 function loop(){
  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
- fvUI();
+ chargeStep(dt);liqDraw(t,dt);sparkStep(dt);
  for(let i=bursts.length-1;i>=0;i--){const b=bursts[i];b.age+=dt;const a=b.geo.attributes.position;for(let k=0;k<a.count;k++){const v=b.vel[k];a.setXYZ(k,v[0]*b.age,v[1]*b.age-.3*b.age*b.age,v[2]*b.age)}a.needsUpdate=true;
   b.pm.opacity=Math.max(0,1-b.age/1.4);const rs=.3+b.age*2.6;b.rg.scale.set(rs,rs,rs);b.rm.opacity=Math.max(0,.7-b.age/.9);
   if(b.age>1.4){scene.remove(b.grp);b.geo.dispose();bursts.splice(i,1)}}
  if(zfx&&sword&&sword.userData.bm){const z=zfx,ud=sword.userData;z.halo.position.y=BASE+.3;z.pool.position.y=BASE-2.55;z.fm.rotation.z+=dt*.5;z.pil.position.y=BASE+.4;z.fm.position.y=BASE-2.55;z.pil.material.opacity=.3+.1*Math.sin(t*1.7);
   z.halo.material.opacity=.3+.08*Math.sin(t*1.6);z.pool.material.opacity=.4+.1*Math.sin(t*1.9);
-  let em=.55+.2*Math.sin(t*2);if(z.z==1)em=.5+.25*Math.sin(t*9)+.15*Math.sin(t*23);
+  let em=.32+.1*Math.sin(t*2);if(z.z==1||z.z==5)em=.4+.2*Math.sin(t*9)+.12*Math.sin(t*23);
   ud.bm.emissiveIntensity=em;
-  const a=z.pm.geometry.attributes.position,sp=z.z==1?.35:z.z==2?.09:z.z==3?.12:0;
+  const a=z.pm.geometry.attributes.position,sp=z.z==1?.35:z.z==5?.55:z.z==2?.09:z.z==3?.12:0;
   for(let i=0;i<z.n;i++){const p=(z.ph[i]+t*sp)%1;let y;
    if(z.z==2)y=BASE+3.2-p*6.4;else if(z.z==0)y=BASE-3+z.ph[i]*6.4;else y=BASE-3+p*6.4;
    a.setXYZ(i,(z.vx[i]-.5)*4.6+Math.sin(t*.7+i)*.1,y,-.9-z.vz[i]*2.2)}
@@ -697,7 +832,7 @@ function loop(){
  if(pts&&sword&&sword.userData.fx){const f=sword.userData.fx,a=pts.geometry.attributes.position;for(let i=0;i<a.count;i++){let u=f.fu[i]+dt*f.fs[i];if(u>1.08){u=.1+Math.random()*.1;f.fx[i]=(Math.random()-.5)*2.2}f.fu[i]=u;const uc=Math.min(u,1);a.setXYZ(i,f.ofs(uc)+f.fx[i]*f.W*(1-uc*.6)+Math.sin(t*3+i)*.02,u*f.L,f.fz[i])}a.needsUpdate=true;pts.material.opacity=.55+.35*Math.sin(t*2+1)}
  if(sword&&sword.userData.sw){const ud=sword.userData,sw=ud.sw,pa=sw.geometry.attributes.position,ca=sw.geometry.attributes.color,ph=((t*.45)%1.5)-.25;
   for(let i=0;i<pa.count;i++){const y=pa.getY(i)/ud.L,v=Math.exp(-Math.pow((y-ph)/.07,2))*1.6;ca.setXYZ(i,ud.gc.r*v,ud.gc.g*v,ud.gc.b*v)}ca.needsUpdate=true}
- if(sword&&sword.userData.aura)sword.userData.aura.material.opacity=(sword.userData.hi?.26:.16)+.1*Math.sin(t*3);
+ if(sword&&sword.userData.aura)sword.userData.aura.material.opacity=(sword.userData.hi?.18:.12)+.06*Math.sin(t*3);
  for(let i=shards.length-1;i>=0;i--){const s=shards[i],d=s.userData;d.life-=dt;d.v.y-=6*dt;s.position.addScaledVector(d.v,dt);
   s.rotation.x+=d.r.x*dt;s.rotation.y+=d.r.y*dt;if(d.life<=0){scene.remove(s);shards.splice(i,1)}}
  renderer.render(scene,cam);requestAnimationFrame(loop);
